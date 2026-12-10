@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hũ Chi Tiêu Thông Minh - Game Tài Chính Học Đường</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for reliable synthesized EdTech audio effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts with full Vietnamese support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #060a16;
+            --panel-bg: rgba(15, 23, 42, 0.78);
+            --border-glow: rgba(56, 189, 248, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #f1f5f9;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* High-Tech Glassmorphism Cards */
+        .cyber-card {
+            background: var(--panel-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        /* Auto-fitting external image wrapper */
+        .media-frame {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s ease;
+        }
+
+        /* Animated Liquid Jar Container */
+        .jar-vessel {
+            position: relative;
+            width: 84px;
+            height: 106px;
+            border-radius: 14px 14px 22px 22px;
+            border: 2.5px solid rgba(255, 255, 255, 0.35);
+            background: rgba(15, 23, 42, 0.65);
+            overflow: hidden;
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.15);
+            flex-shrink: 0;
+        }
+
+        .jar-lid {
+            width: 64px;
+            height: 10px;
+            margin: 0 auto 3px auto;
+            border-radius: 6px;
+            background: linear-gradient(90deg, #475569, #94a3b8, #475569);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .jar-liquid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            transition: height 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-top: 2px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Warning Pulse Animation for Jar 1 (>40% Monthly Budget) */
+        @keyframes orangeWarningPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 18px 4px rgba(249, 115, 22, 0.75);
+            }
+        }
+
+        .warning-orange-active {
+            animation: orangeWarningPulse 1.8s infinite;
+        }
+
+        /* Smooth Modal Entrance */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-animate {
+            animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.35);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.6);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Full-screen Confetti Canvas for 100% Goal Achievement -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Optional External Audio Element (Configured by Teacher) -->
+    <audio id="external-audio-player" preload="none"></audio>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- TOP NAVIGATION BAR (EdTech HUD Header)                                -->
+    <!-- ===================================================================== -->
+    <header id="main-navbar" class="sticky top-0 z-40 border-b border-cyan-500/20 bg-slate-950/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 text-slate-950 font-extrabold text-lg">
+                    3H
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 via-sky-200 to-emerald-300 bg-clip-text text-transparent">
+                            HŨ CHI TIÊU THÔNG MINH
+                        </h1>
+                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                            EdTech 6.0
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400" id="header-subtitle">Mô hình 3 Hũ Tài Chính Cá Nhân (40% - 45% - 15%)</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher & Audio Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mode Switcher (Hidden in Exported Student-Only HTML) -->
+                <div id="mode-switcher-group" class="flex p-1 rounded-xl bg-slate-900/90 border border-slate-700/80">
+                    <button id="btn-mode-teacher" onclick="switchMainMode('teacher')"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-cyan-500 text-slate-950 shadow-md">
+                        <span>👨‍🏫</span>
+                        <span>Giáo Viên Quản Trị</span>
+                    </button>
+                    <button id="btn-mode-student" onclick="switchMainMode('student')"
+                        class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white">
+                        <span>🎮</span>
+                        <span>Giao Diện Học Sinh</span>
+                    </button>
+                </div>
+
+                <!-- Sound Toggle Button -->
+                <button id="btn-toggle-sound" onclick="toggleSound()" title="Bật / Tắt âm thanh"
+                    class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400/50 text-cyan-300 transition-colors">
+                    <span id="sound-icon">🔊</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: TEACHER ADMIN DASHBOARD (Giao diện bên ngoài cho giáo viên)   -->
+    <!-- ===================================================================== -->
+    <main id="teacher-view" class="max-w-7xl mx-auto px-3 sm:px-6 py-6">
+        <!-- Teacher Sub-Navigation Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-4">
+            <button onclick="switchTeacherTab('builder')" id="ttab-btn-builder"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 transition-all">
+                <span>🛠️</span>
+                <span>Thiết Lập & Chỉnh Sửa Game</span>
+            </button>
+            <button onclick="switchTeacherTab('library')" id="ttab-btn-library"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-cyan-400/50 transition-all">
+                <span>📚</span>
+                <span>Thư Viện Game Đã Lưu</span>
+                <span id="library-count-badge" class="px-2 py-0.5 text-xs rounded-full bg-cyan-500/20 text-cyan-300">0</span>
+            </button>
+            <button onclick="switchTeacherTab('export')" id="ttab-btn-export"
+                class="px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition-all">
+                <span>📤</span>
+                <span>Xuất File HTML Học Sinh</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: GAME BUILDER -->
+        <section id="teacher-tab-builder" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Column: Game Parameters & Media -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="cyber-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-lg font-extrabold text-cyan-300 flex items-center gap-2">
+                            <span>⚙️</span>
+                            <span>Cấu Hình Nội Dung Bài Học & Ngân Sách</span>
+                        </h2>
+                        <button onclick="resetBuilderToNew()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600">
+                            + Tạo mẫu mới
+                        </button>
+                    </div>
+
+                    <input type="hidden" id="edit-game-id" value="">
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                Tên chủ đề / Tên Game học tập *
+                            </label>
+                            <input type="text" id="cfg-title" placeholder="VD: Thử thách Tài chính Lớp 6 - Tiết kiệm thông minh"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    Ngân sách tháng của học sinh (VNĐ)
+                                </label>
+                                <input type="number" id="cfg-monthly-budget" value="400000" step="10000" min="40000"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white text-sm font-semibold">
+                                <p class="text-[11px] text-slate-400 mt-1">Tiền tiêu vặt mỗi tuần = Ngân sách tháng ÷ 4</p>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    Tỷ lệ 3 Hũ (% Thiết yếu / Mục tiêu / Sẻ chia)
+                                </label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <input type="number" id="cfg-ratio-1" value="40" min="5" max="90" title="Hũ Thiết Yếu (%)"
+                                        class="w-full px-2.5 py-3 rounded-xl bg-slate-950/90 border border-cyan-500/40 text-center text-cyan-300 font-bold text-sm">
+                                    <input type="number" id="cfg-ratio-2" value="45" min="5" max="90" title="Hũ Mục Tiêu (%)"
+                                        class="w-full px-2.5 py-3 rounded-xl bg-slate-950/90 border border-emerald-500/40 text-center text-emerald-300 font-bold text-sm">
+                                    <input type="number" id="cfg-ratio-3" value="15" min="5" max="90" title="Hũ Sẻ Chia (%)"
+                                        class="w-full px-2.5 py-3 rounded-xl bg-slate-950/90 border border-purple-500/40 text-center text-purple-300 font-bold text-sm">
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1">Chuẩn khoa học: 40% - 45% - 15% (Tổng = 100%)</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    Mục tiêu tiết kiệm gợi ý (Học sinh có thể đổi)
+                                </label>
+                                <input type="text" id="cfg-goal-name" value="Mua bộ truyện Khoa học"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                                    Số tiền đích gợi ý (VNĐ)
+                                </label>
+                                <input type="number" id="cfg-goal-target" value="180000" step="10000" min="20000"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white text-sm font-semibold">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- External Image & Audio Media Integration -->
+                <div class="cyber-card rounded-2xl p-5 sm:p-6">
+                    <h2 class="text-lg font-extrabold text-purple-300 flex items-center gap-2 mb-1">
+                        <span>🖼️</span>
+                        <span>Tích Hợp Hình Ảnh & Âm Thanh Từ Bên Ngoài</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-4">
+                        Dán đường dẫn (URL) ảnh hoặc âm thanh từ bên ngoài. Hệ thống tự động căn chỉnh ảnh vừa vặn khung hiển thị trên mọi thiết bị.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                    URL Ảnh Bìa / Banner Game
+                                </label>
+                                <input type="url" id="cfg-banner-img" oninput="updateMediaPreviews()"
+                                    placeholder="https://example.com/banner-game.jpg"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-purple-400 focus:outline-none text-xs text-slate-200">
+                                <div class="media-frame h-28 mt-2 rounded-xl border border-slate-700/80">
+                                    <img id="preview-banner-img" alt="Banner Preview" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                    URL Ảnh Minh Họa Hũ Mục Tiêu
+                                </label>
+                                <input type="url" id="cfg-goal-img" oninput="updateMediaPreviews()"
+                                    placeholder="https://example.com/truyen-khoa-hoc.jpg"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-purple-400 focus:outline-none text-xs text-slate-200">
+                                <div class="media-frame h-28 mt-2 rounded-xl border border-slate-700/80">
+                                    <img id="preview-goal-img" alt="Goal Preview" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                URL Âm Thanh Nền / Hiệu Ứng Bên Ngoài (MP3/OGG/WAV - Tùy chọn)
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="cfg-audio-url"
+                                    placeholder="https://example.com/sound-effect.mp3 (Để trống sẽ dùng âm thanh tổng hợp EdTech tích hợp sẵn)"
+                                    class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-purple-400 focus:outline-none text-xs text-slate-200">
+                                <button type="button" onclick="testExternalAudio()"
+                                    class="px-4 py-2.5 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/40 text-purple-200 text-xs font-semibold whitespace-nowrap">
+                                    ▶️ Nghe thử âm thanh
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Sheets Apps Script Connection Card -->
+                <div class="cyber-card rounded-2xl p-5 sm:p-6 border-emerald-500/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <h2 class="text-lg font-extrabold text-emerald-300 flex items-center gap-2">
+                            <span>📊</span>
+                            <span>Kết Nối Google Sheets Tự Động Lưu Kết Quả</span>
+                        </h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                            ● Đã kết nối sẵn
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 mb-3">
+                        Dữ liệu học sinh nộp sẽ tự động ghi vào 5 cột:
+                        <span class="text-slate-200 font-semibold">HỌ TÊN | LỚP | LỊCH SỬ CHI TIÊU | CẢNH BÁO | THỜI GIAN</span> trong trang tính <strong class="text-emerald-300">"kết quả"</strong>.
+                    </p>
+                    <div>
+                        <label for="cfg-sheets-url" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                            URL Google Apps Script Web App (/exec)
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="url" id="cfg-sheets-url"
+                                value="https://script.google.com/macros/s/AKfycbwNosd122dhpbaXjc4ROmRznZ78x0m24qFZl2u1RxAxyBrVh-1gFmG5DAgDF-hkWE6QPQ/exec"
+                                placeholder="https://script.google.com/macros/s/.../exec"
+                                class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-emerald-500/40 focus:border-emerald-400 focus:outline-none text-xs text-emerald-200">
+                            <button type="button" onclick="testSheetsConnection()"
+                                class="px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-xs font-bold whitespace-nowrap transition-colors">
+                                🔌 Kiểm tra kết nối
+                            </button>
+                            <a href="https://docs.google.com/spreadsheets/d/1RtRn4h7nRdDT_fMg-LAsJDW-2H9pVZ8hD96wI_kkwtE/edit"
+                                target="_blank" rel="noopener noreferrer"
+                                class="px-4 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold whitespace-nowrap text-center transition-colors">
+                                📑 Mở Google Sheet
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Scenario Cards Editor & Save Actions -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="cyber-card rounded-2xl p-5 sm:p-6">
+                    <h2 class="text-lg font-extrabold text-amber-300 flex items-center gap-2 mb-1">
+                        <span>🃏</span>
+                        <span>Thẻ Tình Huống Cám Dỗ & Chi Tiêu</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-4">
+                        Các tình huống thực tế học sinh lớp 6 sẽ gặp trong game (bao gồm cám dỗ mua đồ ăn vặt từ Hũ Mục Tiêu).
+                    </p>
+
+                    <!-- Add New Scenario Form -->
+                    <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5 mb-4">
+                        <input type="text" id="new-scen-title" placeholder="Nội dung tình huống (VD: Tan học rủ mua trà sữa & đồ ăn vặt)"
+                            class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-amber-400 focus:outline-none">
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="number" id="new-scen-amount" placeholder="Số tiền (VNĐ)" step="5000" min="5000"
+                                class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-amber-400 focus:outline-none">
+                            <select id="new-scen-type"
+                                class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-amber-400 focus:outline-none">
+                                <option value="snack">Đồ ăn vặt / Cám dỗ (Dễ lạm Hũ Mục Tiêu)</option>
+                                <option value="essential">Nhu cầu Thiết yếu (Bút, vở, nước uống)</option>
+                                <option value="sharing">Sẻ chia & Trải nghiệm cộng đồng</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="addScenarioToBuilder()"
+                            class="w-full py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold transition-colors">
+                            + Thêm Thẻ Tình Huống
+                        </button>
+                    </div>
+
+                    <!-- Scenario List -->
+                    <div id="builder-scenario-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                </div>
+
+                <!-- Save & Launch Action Panel -->
+                <div class="cyber-card rounded-2xl p-5 border-cyan-400/40 bg-gradient-to-br from-slate-900/90 to-cyan-950/30 space-y-3">
+                    <button onclick="saveGameToLibrary()"
+                        class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2 transition-all">
+                        <span>💾</span>
+                        <span>Lưu Game Vào Thư Viện Giáo Viên</span>
+                    </button>
+                    <button onclick="saveAndPlayNow()"
+                        class="w-full py-3 px-5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                        <span>🚀</span>
+                        <span>Lưu & Chơi Thử Giao Diện Học Sinh</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: SAVED GAME LIBRARY -->
+        <section id="teacher-tab-library" class="hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 cyber-card rounded-2xl p-5">
+                <div>
+                    <h2 class="text-lg font-extrabold text-cyan-300">📚 Thư Viện Game Đã Lưu Trữ</h2>
+                    <p class="text-xs text-slate-400">Các bộ kịch bản tài chính giáo viên đã thiết kế được lưu tự động để tái sử dụng cho nhiều lớp học.</p>
+                </div>
+                <button onclick="switchTeacherTab('builder'); resetBuilderToNew();"
+                    class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm self-start sm:self-auto">
+                    + Thiết kế Game mới
+                </button>
+            </div>
+
+            <div id="game-library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- TAB 3: EXPORT STANDALONE STUDENT HTML -->
+        <section id="teacher-tab-export" class="hidden space-y-5">
+            <div class="cyber-card rounded-2xl p-5 sm:p-6 border-emerald-500/30">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-2xl shrink-0">
+                        📤
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-emerald-300">
+                            Xuất File HTML Độc Lập Cho Học Sinh Chơi Riêng
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                            Chọn một game bên dưới để tải về file <code class="px-1.5 py-0.5 rounded bg-slate-800 text-emerald-300">.html</code> hoàn chỉnh. 
+                            Khi giáo viên gửi file này qua <strong>Zalo, Google Classroom, Azota hoặc LMS</strong>, học sinh mở trên điện thoại hay máy tính sẽ vào thẳng 
+                            <strong>Màn hình Đăng nhập Học sinh (Họ và tên, Tên lớp)</strong> và chơi ngay kịch bản đã cấu hình mà không thấy phần quản trị của giáo viên.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="export-games-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: STUDENT GAME INTERFACE (Giao diện chơi game chính)            -->
+    <!-- ===================================================================== -->
+    <main id="student-view" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-6">
+
+        <!-- STEP 1: STUDENT LOGIN SCREEN (Họ và tên, Tên lớp) -->
+        <section id="student-login-screen" class="max-w-xl mx-auto my-4 sm:my-8">
+            <div class="cyber-card rounded-3xl overflow-hidden border-cyan-400/35 shadow-2xl">
+                <!-- Auto-Fitted Game Banner -->
+                <div class="media-frame h-44 sm:h-52 border-b border-slate-800">
+                    <img id="login-game-banner" alt="Game Banner" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                    <div class="absolute bottom-3 left-4 right-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 mb-1">
+                            NHIỆM VỤ TÀI CHÍNH THÔNG MINH
+                        </span>
+                        <h2 id="login-game-title" class="text-lg sm:text-xl font-extrabold text-white drop-shadow">
+                            Thử Thách 3 Hũ Tài Chính Cá Nhân
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Student Login Form -->
+                <form onsubmit="handleStudentLogin(event)" class="p-5 sm:p-7 space-y-4">
+                    <div class="text-center mb-2">
+                        <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-1">
+                            BƯỚC 1: KHỞI TẠO HỒ SƠ & NGÂN SÁCH THÁNG
+                        </span>
+                        <h3 class="text-base sm:text-lg font-bold text-white">Đăng Nhập Hồ Sơ Cá Nhân</h3>
+                        <p class="text-xs text-slate-400">Nhập thông tin của em và số tiền ba mẹ cho hằng tháng</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                Họ và tên học sinh <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="student-fullname" required placeholder="VD: Nguyễn Minh Anh"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">
+                                Tên lớp <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="student-classname" required placeholder="VD: Lớp 6A1"
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Monthly Allowance Input from Parents -->
+                    <div class="p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/40 space-y-2">
+                        <label for="student-monthly-allowance" class="block text-xs font-bold text-cyan-300 flex items-center gap-1.5">
+                            <span>💵</span>
+                            <span>Số tiền ba mẹ cho hằng tháng (VNĐ) <span class="text-rose-400">*</span></span>
+                        </label>
+                        <input type="number" id="student-monthly-allowance" required min="20000" step="10000" placeholder="VD: 400000"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-cyan-400/50 focus:border-cyan-300 focus:outline-none text-amber-300 font-extrabold text-base">
+                        <p class="text-[11px] text-slate-400">
+                            Sau khi đăng nhập, em sẽ sang <strong>Bước 2</strong> để tự nhập số tiền chia vào 3 hũ.
+                        </p>
+                    </div>
+
+                    <!-- Student Personalized Goal Setup -->
+                    <div class="p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/30 space-y-3">
+                        <div class="flex items-center gap-2 text-xs font-bold text-emerald-300">
+                            <span>🎯</span>
+                            <span>Thiết lập Mục Tiêu Tiết Kiệm của riêng em (Hũ 2):</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] text-slate-400 mb-1">Tên mục tiêu (VD: Mua bộ truyện Khoa học)</label>
+                                <input type="text" id="student-goal-name" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Số tiền đích (VNĐ)</label>
+                                <input type="number" id="student-goal-target" required min="20000" step="5000"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-emerald-300 font-bold text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-emerald-500 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-cyan-500/30 transition-all">
+                        TIẾP TỤC SANG BƯỚC 2: CHIA TIỀN VÀO 3 HŨ ➡️
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- STEP 2 & 3: MAIN STUDENT GAMEPLAY DASHBOARD -->
+        <section id="student-gameplay-screen" class="hidden space-y-6">
+            <!-- Student Status HUD Bar -->
+            <div class="cyber-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center text-xl font-extrabold text-slate-950 shadow-md shrink-0">
+                        🎓
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 id="hud-student-name" class="text-base sm:text-lg font-extrabold text-white">Học Sinh</h2>
+                            <span id="hud-student-class" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                                Lớp 6A1
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Ngân sách tháng: <strong id="hud-monthly-budget" class="text-slate-200">400.000đ</strong> • 
+                            Ngưỡng chi tuần an toàn (40%): <strong id="hud-weekly-limit" class="text-cyan-300">160.000đ</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Week Counter, Smart Score & Quick Controls -->
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <div class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-center">
+                        <div class="text-[10px] uppercase text-slate-400 font-semibold">Thời gian</div>
+                        <div id="hud-week-display" class="text-sm font-extrabold text-amber-300">Tuần 1 / 4</div>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-center">
+                        <div class="text-[10px] uppercase text-slate-400 font-semibold">Điểm Thông Thái</div>
+                        <div id="hud-smart-score" class="text-sm font-extrabold text-emerald-400">100 ⭐</div>
+                    </div>
+                    <button onclick="openScenarioChallenge()"
+                        class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md flex items-center gap-1.5">
+                        <span>🃏</span>
+                        <span>Thử Thách Tuần</span>
+                    </button>
+                    <button onclick="advanceToNextWeek()"
+                        class="px-3.5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>⏭️</span>
+                        <span>Sang Tuần Mới</span>
+                    </button>
+                    <button onclick="submitResultsToGoogleSheets()" id="btn-submit-sheets"
+                        class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center gap-1.5 transition-all">
+                        <span>📤</span>
+                        <span>Gửi Kết Quả</span>
+                    </button>
+                    <button onclick="logoutStudent()" title="Đổi học sinh"
+                        class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+                        Đăng xuất
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: NUMERIC ALLOCATION PANEL (Chia tiền vào 3 hũ bằng cách nhập con số) -->
+            <div id="allocation-panel" class="cyber-card rounded-3xl p-5 sm:p-6 border-2 border-amber-400/60 bg-gradient-to-br from-slate-900/95 via-amber-950/20 to-cyan-950/30 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40 mb-1">
+                            BƯỚC 2: CHIA TIỀN VÀO CÁC HŨ BẰNG CÁCH NHẬP CON SỐ
+                        </span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">
+                            Tổng tiền ba mẹ cho chưa phân bổ: <span id="unallocated-amount" class="text-amber-300 underline decoration-amber-400">400.000đ</span>
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-0.5">
+                            Em hãy nhập trực tiếp số tiền (VNĐ) muốn chia vào từng hũ bên dưới (Gợi ý chuẩn: <span id="suggested-ratio-text" class="font-bold text-cyan-300">40% - 45% - 15%</span>).
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="fillSuggestedAllocationNumbers()"
+                            class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-cyan-200 font-bold text-xs transition-all">
+                            ✨ Điền nhanh theo gợi ý (40% - 45% - 15%)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Numeric Input Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                    <!-- Input Jar 1 -->
+                    <div class="p-4 rounded-2xl bg-slate-950/90 border border-cyan-500/40">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-alloc-1" class="text-xs font-extrabold text-cyan-300">1. Hũ Thiết Yếu (VNĐ)</label>
+                            <span id="live-pct-1" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-200">0%</span>
+                        </div>
+                        <input type="number" id="input-alloc-1" min="0" step="5000" placeholder="Nhập số tiền..."
+                            oninput="updateAllocationLiveSummary()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-cyan-500/40 focus:border-cyan-300 focus:outline-none text-white font-bold text-base">
+                        <p id="hint-alloc-1" class="text-[11px] text-slate-400 mt-1.5">Gợi ý 40%: 160.000đ</p>
+                    </div>
+
+                    <!-- Input Jar 2 -->
+                    <div class="p-4 rounded-2xl bg-slate-950/90 border border-emerald-500/40">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-alloc-2" class="text-xs font-extrabold text-emerald-300">2. Hũ Mục Tiêu & Để Dành (VNĐ)</label>
+                            <span id="live-pct-2" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200">0%</span>
+                        </div>
+                        <input type="number" id="input-alloc-2" min="0" step="5000" placeholder="Nhập số tiền..."
+                            oninput="updateAllocationLiveSummary()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-emerald-500/40 focus:border-emerald-300 focus:outline-none text-white font-bold text-base">
+                        <p id="hint-alloc-2" class="text-[11px] text-slate-400 mt-1.5">Gợi ý 45%: 180.000đ</p>
+                    </div>
+
+                    <!-- Input Jar 3 -->
+                    <div class="p-4 rounded-2xl bg-slate-950/90 border border-purple-500/40">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="input-alloc-3" class="text-xs font-extrabold text-purple-300">3. Hũ Sẻ Chia & Trải Nghiệm (VNĐ)</label>
+                            <span id="live-pct-3" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200">0%</span>
+                        </div>
+                        <input type="number" id="input-alloc-3" min="0" step="5000" placeholder="Nhập số tiền..."
+                            oninput="updateAllocationLiveSummary()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-purple-500/40 focus:border-purple-300 focus:outline-none text-white font-bold text-base">
+                        <p id="hint-alloc-3" class="text-[11px] text-slate-400 mt-1.5">Gợi ý 15%: 60.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Live Sum & Confirm Button -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800">
+                    <div class="text-xs sm:text-sm">
+                        <span class="text-slate-400">Tổng đã nhập:</span>
+                        <strong id="alloc-entered-total" class="text-white font-extrabold mx-1">0đ</strong>
+                        <span class="text-slate-500">|</span>
+                        <span id="alloc-remaining-status" class="ml-1 font-bold text-amber-300">Còn lại chưa chia: 400.000đ</span>
+                    </div>
+                    <button type="button" onclick="confirmNumericAllocation()"
+                        class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                        ✅ Xác Nhận Chia Tiền Vào 3 Hũ
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 3: INTERACTIVE PURCHASE & SMART WARNING ENGINE -->
+            <div id="step3-purchase-box" class="cyber-card rounded-3xl p-5 sm:p-6 border-cyan-400/40 bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-indigo-950/30">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 mb-1">
+                            BƯỚC 3: MUA MÓN ĐỒ & KIỂM TRA CẢNH BÁO THÔNG MINH
+                        </span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">
+                            🛍️ Em Muốn Mua Món Đồ Gì Hôm Nay?
+                        </h3>
+                    </div>
+                    <p class="text-xs text-slate-400">Chọn hũ chi tiêu, nhập tên món đồ & giá tiền để hệ thống phân tích cảnh báo</p>
+                </div>
+
+                <!-- 1. Select Jar Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                    <button type="button" id="select-jar-btn-1" onclick="selectPurchaseJar(1)"
+                        class="p-3.5 rounded-2xl border-2 border-cyan-400 bg-cyan-950/40 text-left transition-all flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold text-cyan-300">1. Hũ Thiết Yếu</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">Số dư: <strong id="select-jar-bal-1" class="text-white">0đ</strong></div>
+                        </div>
+                        <span id="select-jar-check-1" class="text-cyan-300 font-extrabold text-base">●</span>
+                    </button>
+
+                    <button type="button" id="select-jar-btn-2" onclick="selectPurchaseJar(2)"
+                        class="p-3.5 rounded-2xl border border-slate-700 bg-slate-950/70 hover:border-emerald-400/50 text-left transition-all flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold text-emerald-300">2. Hũ Mục Tiêu & Để Dành</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">Số dư: <strong id="select-jar-bal-2" class="text-white">0đ</strong></div>
+                        </div>
+                        <span id="select-jar-check-2" class="text-slate-600 font-extrabold text-base">○</span>
+                    </button>
+
+                    <button type="button" id="select-jar-btn-3" onclick="selectPurchaseJar(3)"
+                        class="p-3.5 rounded-2xl border border-slate-700 bg-slate-950/70 hover:border-purple-400/50 text-left transition-all flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold text-purple-300">3. Hũ Sẻ Chia & Trải Nghiệm</div>
+                            <div class="text-[11px] text-slate-300 mt-0.5">Số dư: <strong id="select-jar-bal-3" class="text-white">0đ</strong></div>
+                        </div>
+                        <span id="select-jar-check-3" class="text-slate-600 font-extrabold text-base">○</span>
+                    </button>
+                </div>
+
+                <!-- 2 & 3. Item Name, Price & Submit -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                    <div class="md:col-span-5">
+                        <label for="buy-item-name" class="block text-xs font-semibold text-slate-300 mb-1">
+                            Tên món đồ / Khoản muốn chi *
+                        </label>
+                        <input type="text" id="buy-item-name" placeholder="VD: Mua trà sữa, Bút bi & vở, Ủng hộ quỹ..."
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white text-sm">
+                    </div>
+                    <div class="md:col-span-4">
+                        <label for="buy-item-price" class="block text-xs font-semibold text-slate-300 mb-1">
+                            Giá tiền món đồ (VNĐ) *
+                        </label>
+                        <input type="number" id="buy-item-price" min="1000" step="1000" placeholder="VD: 35000"
+                            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-amber-300 font-bold text-sm">
+                    </div>
+                    <div class="md:col-span-3">
+                        <button type="button" onclick="evaluateAndProcessPurchase()"
+                            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition-all">
+                            🛒 Mua & Kiểm Tra Cảnh Báo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Sample Fill Chips -->
+                <div class="flex flex-wrap items-center gap-2 mt-3 pt-3 border-t border-slate-800/80 text-[11px]">
+                    <span class="text-slate-400">Gợi ý thử nhanh:</span>
+                    <button type="button" onclick="quickFillPurchase(2, 'Mua đồ ăn vặt (trà sữa & bánh tráng)', 35000)"
+                        class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200">
+                        🧋 Đồ ăn vặt từ Hũ Mục Tiêu (35.000đ)
+                    </button>
+                    <button type="button" onclick="quickFillPurchase(1, 'Mua bộ bút thước & vở nháp', 20000)"
+                        class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/30 text-cyan-200">
+                        ✏️ Đồ dùng học tập từ Hũ Thiết Yếu (20.000đ)
+                    </button>
+                    <button type="button" onclick="quickFillPurchase(3, 'Ủng hộ phong trào Kế hoạch nhỏ', 20000)"
+                        class="px-2.5 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/30 text-purple-200">
+                        🌱 Kế hoạch nhỏ từ Hũ Sẻ Chia (20.000đ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- =============================================================== -->
+            <!-- THE 3 SMART FINANCIAL JARS GRID                                 -->
+            <!-- =============================================================== -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- JAR 1: HŨ THIẾT YẾU (40% - Chi tiêu hằng ngày) -->
+                <div id="jar1-card" class="cyber-card rounded-3xl p-5 flex flex-col justify-between border-cyan-500/35">
+                    <div>
+                        <!-- Jar Header -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">
+                                    Tỷ lệ gợi ý: <span id="jar1-ratio-label">40%</span>
+                                </span>
+                                <h3 class="text-lg font-extrabold text-white mt-1">1. Hũ Thiết Yếu</h3>
+                                <p class="text-xs text-cyan-300/90 font-medium">Chi tiêu hằng ngày</p>
+                            </div>
+                            <!-- Animated Liquid Vessel -->
+                            <div>
+                                <div class="jar-lid"></div>
+                                <div class="jar-vessel border-cyan-400/60">
+                                    <div id="jar1-liquid" class="jar-liquid bg-gradient-to-t from-cyan-600 to-sky-400" style="height: 40%;"></div>
+                                    <div class="relative z-10 h-full flex items-center justify-center text-xs font-extrabold text-white drop-shadow">
+                                        40%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Current Balance -->
+                        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 mb-4">
+                            <div class="text-xs text-slate-400">Số dư hiện tại trong hũ</div>
+                            <div id="jar1-balance" class="text-2xl font-extrabold text-cyan-300 mt-0.5">0đ</div>
+                        </div>
+
+                        <!-- Smart Alert Status Bar (Turns Orange when weekly spend > 40% monthly budget) -->
+                        <div id="jar1-status-box" class="p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 mb-4 transition-all">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-slate-300">Chi tiêu tuần này:</span>
+                                <span id="jar1-weekly-spent-text" class="font-bold text-cyan-300">0đ / 160.000đ</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full bg-slate-950 overflow-hidden p-0.5 border border-slate-700">
+                                <div id="jar1-status-bar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                            <p id="jar1-alert-message" class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                                Dùng mua bút, thước, vở nháp khi hết; ăn sáng phụ hoặc nước uống khi ở lại trường sinh hoạt CLB.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Spend Actions for Jar 1 -->
+                    <div class="space-y-2 pt-2 border-t border-slate-800">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Chi tiêu nhanh từ Hũ Thiết Yếu:</div>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button onclick="spendFromJar1('Mua bút, thước, vở nháp', 15000)"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-400/50 text-left text-xs flex items-center justify-between transition-all">
+                                <span>✏️ Bút, thước, vở nháp</span>
+                                <span class="font-bold text-cyan-300">-15.000đ</span>
+                            </button>
+                            <button onclick="spendFromJar1('Ăn sáng phụ / Nước uống CLB', 25000)"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-400/50 text-left text-xs flex items-center justify-between transition-all">
+                                <span>🥪 Ăn sáng phụ / Nước CLB</span>
+                                <span class="font-bold text-cyan-300">-25.000đ</span>
+                            </button>
+                            <button onclick="openCustomSpendModal(1)"
+                                class="w-full px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold text-center transition-all">
+                                + Nhập khoản chi thiết yếu khác
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JAR 2: HŨ MỤC TIÊU & ĐỂ DÀNH (45% - Tiết kiệm + 2-Week Delay Guardrail) -->
+                <div id="jar2-card" class="cyber-card rounded-3xl p-5 flex flex-col justify-between border-emerald-500/40">
+                    <div>
+                        <!-- Jar Header -->
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                    Tỷ lệ gợi ý: <span id="jar2-ratio-label">45%</span>
+                                </span>
+                                <h3 class="text-lg font-extrabold text-white mt-1">2. Hũ Mục Tiêu & Để Dành</h3>
+                                <p class="text-xs text-emerald-300/90 font-medium">Tiết kiệm chạm đích</p>
+                            </div>
+                            <!-- Animated Liquid Vessel -->
+                            <div>
+                                <div class="jar-lid"></div>
+                                <div class="jar-vessel border-emerald-400/60">
+                                    <div id="jar2-liquid" class="jar-liquid bg-gradient-to-t from-emerald-600 to-teal-300" style="height: 0%;"></div>
+                                    <div id="jar2-vessel-pct" class="relative z-10 h-full flex items-center justify-center text-xs font-extrabold text-white drop-shadow">
+                                        0%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Goal Item Card with Auto-fitted External Image -->
+                        <div class="p-3 rounded-2xl bg-slate-950/90 border border-emerald-500/30 mb-3 flex items-center gap-3">
+                            <div class="media-frame w-16 h-16 rounded-xl border border-emerald-400/30 shrink-0">
+                                <img id="gameplay-goal-img" alt="Goal Illustration" class="w-full h-full object-cover">
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Mục tiêu đang tích lũy</span>
+                                    <button onclick="openEditGoalModal()" class="text-[11px] text-slate-400 hover:text-emerald-300 underline">Sửa</button>
+                                </div>
+                                <div id="gameplay-goal-name" class="text-sm font-extrabold text-white truncate">Mua bộ truyện Khoa học</div>
+                                <div class="text-xs text-slate-300 mt-0.5">
+                                    <strong id="jar2-balance" class="text-emerald-300 text-base">0đ</strong> / <span id="gameplay-goal-target">180.000đ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress % Bar & Auto-Calculated Remaining Weeks -->
+                        <div class="p-3.5 rounded-2xl bg-emerald-950/25 border border-emerald-500/30 mb-4">
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-semibold text-emerald-200">Tiến độ chạm đích:</span>
+                                <span id="jar2-progress-percent" class="font-extrabold text-emerald-300 text-sm">0%</span>
+                            </div>
+                            <div class="w-full h-3.5 rounded-full bg-slate-950 overflow-hidden p-0.5 border border-emerald-500/40">
+                                <div id="jar2-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-300 transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                            <div id="jar2-weeks-remaining" class="mt-2 text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+                                <span>⏳</span>
+                                <span>Dự kiến còn 4 tuần nữa để hoàn thành mục tiêu</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Withdrawal / Snack Temptation Trigger (Core Prompt Mechanic!) -->
+                    <div class="space-y-2 pt-2 border-t border-slate-800">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tình huống rút tiền ngoài kế hoạch:</div>
+                        <button onclick="triggerGoalJarSnackWithdrawal('Mua đồ ăn vặt (trà sữa, bánh tráng)', 35000)"
+                            class="w-full px-3.5 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/45 text-rose-200 text-xs font-bold flex items-center justify-between transition-all">
+                            <span>🧋 Rút tiền mua đồ ăn vặt</span>
+                            <span class="px-2 py-0.5 rounded bg-rose-500/30 text-rose-100">-35.000đ</span>
+                        </button>
+                        <button onclick="openCustomGoalWithdrawModal()"
+                            class="w-full px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold text-center transition-all">
+                            💸 Rút khoản khác từ Hũ Mục Tiêu...
+                        </button>
+                    </div>
+                </div>
+
+                <!-- JAR 3: HŨ SẺ CHIA & TRẢI NGHIỆM (15% - Giá trị cộng đồng + Nhật kí) -->
+                <div id="jar3-card" class="cyber-card rounded-3xl p-5 flex flex-col justify-between border-purple-500/35">
+                    <div>
+                        <!-- Jar Header -->
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                                    Tỷ lệ gợi ý: <span id="jar3-ratio-label">15%</span>
+                                </span>
+                                <h3 class="text-lg font-extrabold text-white mt-1">3. Hũ Sẻ Chia & Trải Nghiệm</h3>
+                                <p class="text-xs text-purple-300/90 font-medium">Giá trị cộng đồng</p>
+                            </div>
+                            <!-- Animated Liquid Vessel -->
+                            <div>
+                                <div class="jar-lid"></div>
+                                <div class="jar-vessel border-purple-400/60">
+                                    <div id="jar3-liquid" class="jar-liquid bg-gradient-to-t from-purple-600 to-fuchsia-400" style="height: 15%;"></div>
+                                    <div class="relative z-10 h-full flex items-center justify-center text-xs font-extrabold text-white drop-shadow">
+                                        15%
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Current Balance -->
+                        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 mb-3">
+                            <div class="text-xs text-slate-400">Số dư Hũ Sẻ Chia & Trải Nghiệm</div>
+                            <div id="jar3-balance" class="text-2xl font-extrabold text-purple-300 mt-0.5">0đ</div>
+                        </div>
+
+                        <!-- Quick Meaningful Deeds -->
+                        <div class="space-y-1.5 mb-3">
+                            <button onclick="spendFromJar3('Tham gia phong trào Kế hoạch nhỏ của lớp', 15000)"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/60 border border-slate-700 hover:border-purple-400/50 text-left text-xs flex items-center justify-between transition-all">
+                                <span>🌱 Phong trào Kế hoạch nhỏ</span>
+                                <span class="font-bold text-purple-300">-15.000đ</span>
+                            </button>
+                            <button onclick="spendFromJar3('Đóng góp Quỹ khuyến học / Ủng hộ bạn khó khăn', 20000)"
+                                class="w-full px-3 py-2 rounded-xl bg-slate-900 hover:bg-purple-950/60 border border-slate-700 hover:border-purple-400/50 text-left text-xs flex items-center justify-between transition-all">
+                                <span>🤝 Quỹ khuyến học / Ủng hộ bạn</span>
+                                <span class="font-bold text-purple-300">-20.000đ</span>
+                            </button>
+                        </div>
+
+                        <!-- Meaningful Deeds Journal (Nhật kí những việc làm ý nghĩa) -->
+                        <div class="p-3 rounded-2xl bg-purple-950/25 border border-purple-500/30">
+                            <div class="text-xs font-bold text-purple-200 mb-1.5 flex items-center gap-1.5">
+                                <span>📔</span>
+                                <span>Nhật Kí Việc Làm Ý Nghĩa</span>
+                            </div>
+                            <div class="flex gap-1.5 mb-2">
+                                <input type="text" id="deed-journal-input" placeholder="Ghi lại việc tốt / trải nghiệm..."
+                                    class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-purple-400/30 text-xs text-white focus:outline-none focus:border-purple-400">
+                                <button onclick="addJournalEntry()"
+                                    class="px-3 py-1.5 rounded-lg bg-purple-500 hover:bg-purple-400 text-slate-950 font-bold text-xs">
+                                    Ghi
+                                </button>
+                            </div>
+                            <div id="deed-journal-list" class="space-y-1.5 max-h-24 overflow-y-auto text-[11px] text-slate-300 pr-1">
+                                <div class="text-slate-400 italic">Chưa có dòng nhật kí nào. Hãy sẻ chia và ghi lại nhé!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIVITY LOG & FINANCIAL DECISIONS HISTORY -->
+            <div class="cyber-card rounded-2xl p-5">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm sm:text-base font-extrabold text-cyan-300 flex items-center gap-2">
+                        <span>📜</span>
+                        <span>Lịch Sử Giao Dịch & Quyết Định Tài Chính</span>
+                    </h3>
+                    <span id="tx-count-label" class="text-xs text-slate-400">0 hoạt động</span>
+                </div>
+                <div id="transaction-log-list" class="space-y-2 max-h-52 overflow-y-auto pr-1 text-xs">
+                    <div class="text-slate-400 italic py-2">Bắt đầu bằng cách phân bổ tiền tiêu vặt vào 3 hũ ở phía trên!</div>
+                </div>
+            </div>
+
+            <!-- WEEKLY JARS GOOGLE SHEET SUBMISSION CARD -->
+            <div class="cyber-card rounded-3xl p-5 sm:p-6 border-2 border-emerald-400/50 bg-gradient-to-r from-slate-900/95 via-emerald-950/25 to-cyan-950/30 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                                📊 LƯU KẾT QUẢ TUẦN VÀO GOOGLE SHEET
+                            </span>
+                            <span id="weekly-submit-status" class="text-xs font-semibold text-amber-300">
+                                ● Sẵn sàng nộp báo cáo 3 hũ tuần này
+                            </span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white">
+                            Hoàn Thành Hũ Chi Tiêu Của Tuần & Gửi Báo Cáo Cho Giáo Viên
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Hệ thống sẽ tự động lưu <strong>Họ tên, Lớp, Số dư & Chi tiêu 3 hũ trong tuần, Cảnh báo thông minh và Thời gian</strong> vào bảng tính Google Sheet (<code class="text-emerald-300">kết quả</code>).
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+                        <button type="button" onclick="submitResultsToGoogleSheets()" id="btn-submit-sheets-bottom"
+                            class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 hover:brightness-110 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 transition-all">
+                            <span>📤</span>
+                            <span>Gửi Kết Quả Tuần Lên Google Sheet</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SMART 2-WEEK DELAY WARNING (Exact Prompt Requirement!)       -->
+    <!-- ===================================================================== -->
+    <div id="goal-warning-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-animate max-w-md w-full rounded-3xl bg-slate-900 border-2 border-amber-400/70 shadow-2xl shadow-amber-500/20 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500/25 via-rose-500/20 to-amber-500/25 px-6 py-4 border-b border-amber-400/30 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center text-xl shrink-0">
+                    ⏸️
+                </div>
+                <div>
+                    <h3 class="text-base font-extrabold text-amber-300">Khoan Đã! Hãy Dừng Lại Suy Nghĩ</h3>
+                    <p class="text-[11px] text-amber-100/80">Trợ lý Tài chính Thông minh cảnh báo</p>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-950/90 border border-amber-500/40">
+                    <p id="goal-warning-exact-message" class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                        "Nếu chi khoản này, mục tiêu [Tên mục tiêu] của bạn sẽ bị chậm lại 2 tuần. Bạn có chắc chắn muốn chi không?"
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                    <span>Khoản dự định rút: <strong id="warn-withdraw-item" class="text-rose-300">Đồ ăn vặt</strong></span>
+                    <span>Số tiền: <strong id="warn-withdraw-amount" class="text-rose-300">35.000đ</strong></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="cancelGoalWithdrawal()"
+                        class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                        🛡️ Dừng lại & Bảo vệ mục tiêu
+                    </button>
+                    <button onclick="confirmGoalWithdrawal()"
+                        class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-rose-950/80 border border-slate-600 hover:border-rose-400/50 text-slate-200 hover:text-rose-200 font-bold text-xs sm:text-sm transition-all">
+                        Vẫn chắc chắn muốn chi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1B: SMART PURCHASE ADVISORY MODAL (For Jar 1, Jar 3 & Limits)   -->
+    <!-- ===================================================================== -->
+    <div id="purchase-advisory-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-animate max-w-md w-full rounded-3xl bg-slate-900 border-2 border-orange-400/75 shadow-2xl shadow-orange-500/20 overflow-hidden">
+            <div class="bg-gradient-to-r from-orange-500/25 via-amber-500/20 to-orange-500/25 px-6 py-4 border-b border-orange-400/30 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-orange-500/20 border border-orange-400 flex items-center justify-center text-xl shrink-0">
+                    ⚠️
+                </div>
+                <div>
+                    <h3 id="advisory-modal-title" class="text-base font-extrabold text-orange-300">Cảnh Báo Chi Tiêu Thông Minh</h3>
+                    <p id="advisory-modal-subtitle" class="text-[11px] text-orange-100/80">Hệ thống phân tích trước khi quyết định</p>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-950/90 border border-orange-500/40">
+                    <p id="advisory-modal-message" class="text-sm font-bold text-white leading-relaxed"></p>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                    <span>Hũ đang chọn: <strong id="advisory-jar-name" class="text-cyan-300">Hũ Thiết Yếu</strong></span>
+                    <span>Giá tiền: <strong id="advisory-item-price" class="text-amber-300">0đ</strong></span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="cancelAdvisoryPurchase()"
+                        class="py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                        🛡️ Dừng lại, không mua nữa
+                    </button>
+                    <button onclick="confirmAdvisoryPurchase()"
+                        class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-orange-950/80 border border-slate-600 hover:border-orange-400/50 text-slate-200 hover:text-orange-200 font-bold text-xs sm:text-sm transition-all">
+                        Vẫn quyết định chi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: WEEKLY SITUATION CHALLENGE CARD                              -->
+    <!-- ===================================================================== -->
+    <div id="scenario-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-animate max-w-lg w-full rounded-3xl bg-slate-900 border border-cyan-400/50 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-b border-slate-800 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🃏</span>
+                    <h3 class="text-base font-extrabold text-cyan-300">Thử Thách Tình Huống Thực Tế</h3>
+                </div>
+                <button onclick="closeModal('scenario-modal')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
+                    <span id="scen-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 mb-2">
+                        Tình huống tuần
+                    </span>
+                    <h4 id="scen-modal-title" class="text-base font-bold text-white leading-snug">
+                        Tan học CLB, nhóm bạn rủ mua trà sữa và đồ ăn vặt!
+                    </h4>
+                    <p class="text-xs text-slate-400 mt-2">
+                        Chi phí dự kiến: <strong id="scen-modal-amount" class="text-amber-300 text-sm">35.000đ</strong>
+                    </p>
+                </div>
+
+                <div id="scen-modal-actions" class="space-y-2.5"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: CUSTOM SPEND / GOAL WITHDRAW / EDIT GOAL / CONFIRM           -->
+    <!-- ===================================================================== -->
+    <div id="generic-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="modal-animate max-w-md w-full rounded-3xl bg-slate-900 border border-cyan-400/40 shadow-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between">
+                <h3 id="generic-modal-title" class="text-base font-extrabold text-cyan-300">Nhập Thông Tin</h3>
+                <button onclick="closeModal('generic-modal')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            <div id="generic-modal-body" class="p-6 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * Flag controlled when exporting standalone Student HTML file
+         */
+        const STUDENT_ONLY_MODE = false;
+
+        /**
+         * Connected Google Apps Script Web App URL for automatic result logging
+         */
+        const DEFAULT_SHEETS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwNosd122dhpbaXjc4ROmRznZ78x0m24qFZl2u1RxAxyBrVh-1gFmG5DAgDF-hkWE6QPQ/exec";
+
+        const DEFAULT_BANNER_URL = "https://placehold.co/800x360/0f172a/38bdf8?text=Hu+Chi+Tieu+Thong+Minh+-+3+Hu+Tai+Chinh";
+        const DEFAULT_GOAL_URL = "https://placehold.co/400x400/064e3b/6ee7b7?text=Muc+Tieu+Tiet+Kiem";
+        const STORAGE_KEY = "edtech_3jars_saved_games_v2";
+
+        /**
+         * Pre-configured Default Games for the Teacher's Library
+         */
+        const DEFAULT_GAMES = [
+            {
+                id: "game-default-1",
+                title: "Thử Thách Tài Chính Lớp 6 - Tiết Kiệm Thông Minh",
+                monthlyBudget: 400000,
+                ratios: [40, 45, 15],
+                goalName: "Mua bộ truyện Khoa học",
+                goalTarget: 180000,
+                bannerImg: DEFAULT_BANNER_URL,
+                goalImg: DEFAULT_GOAL_URL,
+                audioUrl: "",
+                sheetsWebAppUrl: DEFAULT_SHEETS_WEB_APP_URL,
+                scenarios: [
+                    { title: "Tan học CLB, nhóm bạn rủ mua trà sữa & đồ ăn vặt", amount: 35000, type: "snack" },
+                    { title: "Hết vở nháp và bút bi trước giờ kiểm tra Toán", amount: 15000, type: "essential" },
+                    { title: "Lớp phát động phong trào Kế hoạch nhỏ & Quỹ khuyến học", amount: 20000, type: "sharing" },
+                    { title: "Cổng trường bán bánh tráng trộn và nước ngọt hấp dẫn", amount: 25000, type: "snack" }
+                ]
+            },
+            {
+                id: "game-default-2",
+                title: "Món Quà Sinh Nhật Ý Nghĩa Tặng Mẹ",
+                monthlyBudget: 360000,
+                ratios: [40, 45, 15],
+                goalName: "Mua quà sinh nhật tặng mẹ",
+                goalTarget: 150000,
+                bannerImg: "https://placehold.co/800x360/1e1b4b/c084fc?text=Qua+Sinh+Nhat+Tang+Me",
+                goalImg: "https://placehold.co/400x400/4c1d95/e9d5ff?text=Qua+Tang+Me",
+                audioUrl: "",
+                sheetsWebAppUrl: DEFAULT_SHEETS_WEB_APP_URL,
+                scenarios: [
+                    { title: "Bạn rủ nạp thẻ game giải trí cuối tuần", amount: 50000, type: "snack" },
+                    { title: "Mua bánh mì ăn sáng phụ trước buổi sinh hoạt đội", amount: 15000, type: "essential" },
+                    { title: "Ủng hộ bạn cùng lớp có hoàn cảnh khó khăn", amount: 20000, type: "sharing" }
+                ]
+            }
+        ];
+
+        /**
+         * Global Application State
+         */
+        let appState = {
+            soundEnabled: true,
+            currentMode: "teacher",
+            savedGames: [],
+            activeGame: null,
+            builderScenarios: [],
+            pendingGoalWithdraw: null,
+            pendingAdvisoryPurchase: null,
+            selectedPurchaseJar: 1,
+            student: {
+                loggedIn: false,
+                fullName: "",
+                className: "",
+                monthlyAllowance: 400000,
+                isAllocated: false,
+                week: 1,
+                smartScore: 100,
+                jar1Balance: 0,
+                jar2Balance: 0,
+                jar3Balance: 0,
+                weeklyJar1Spent: 0,
+                goalName: "Mua bộ truyện Khoa học",
+                goalTarget: 180000,
+                goalCelebrated: false,
+                transactions: [],
+                warningsTriggered: [],
+                journalEntries: [],
+                currentScenarioIndex: 0
+            }
+        };
+
+        // =====================================================================
+        // INITIALIZATION & STORAGE
+        // =====================================================================
+        function initApp() {
+            loadSavedGamesFromStorage();
+            appState.activeGame = JSON.parse(JSON.stringify(appState.savedGames[0]));
+            loadGameIntoBuilder(appState.activeGame.id, true);
+            renderLibraryGrid();
+            renderExportList();
+            applyActiveGameToStudentLogin();
+            setupConfettiResize();
+
+            if (STUDENT_ONLY_MODE) {
+                const switcher = document.getElementById("mode-switcher-group");
+                if (switcher) switcher.classList.add("hidden");
+                switchMainMode("student");
+            } else {
+                switchMainMode("teacher");
+            }
+        }
+
+        function loadSavedGamesFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        const oldUrl = "https://script.google.com/macros/s/AKfycbxupX18RrPAUgGUBYeu2x8kfVRYxcQw4lbnjwwZxrkLi9wR8GkATI751q8ZqtNR3XJzEQ/exec";
+                        appState.savedGames = parsed.map(g => {
+                            if (!g.sheetsWebAppUrl || g.sheetsWebAppUrl === oldUrl) {
+                                g.sheetsWebAppUrl = DEFAULT_SHEETS_WEB_APP_URL;
+                            }
+                            return g;
+                        });
+                        persistSavedGames();
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Storage unavailable, using in-memory default games.");
+            }
+            appState.savedGames = JSON.parse(JSON.stringify(DEFAULT_GAMES));
+        }
+
+        function persistSavedGames() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.savedGames));
+            } catch (e) {
+                console.warn("Could not persist to localStorage.");
+            }
+            const badge = document.getElementById("library-count-badge");
+            if (badge) badge.textContent = appState.savedGames.length;
+        }
+
+        // =====================================================================
+        // AUDIO ENGINE (Synthesized EdTech Audio via Tone.js + External URL)
+        // =====================================================================
+        function toggleSound() {
+            appState.soundEnabled = !appState.soundEnabled;
+            const icon = document.getElementById("sound-icon");
+            if (icon) icon.textContent = appState.soundEnabled ? "🔊" : "🔇";
+            showToast(appState.soundEnabled ? "Đã bật âm thanh hiệu ứng" : "Đã tắt âm thanh", "info");
+        }
+
+        function playSoundEffect(type = "click") {
+            if (!appState.soundEnabled) return;
+            try {
+                if (typeof Tone !== "undefined") {
+                    if (Tone.context.state !== "running") {
+                        Tone.start();
+                    }
+                    const synth = new Tone.Synth({
+                        oscillator: { type: "triangle" },
+                        envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 }
+                    }).toDestination();
+
+                    const now = Tone.now();
+                    if (type === "coin" || type === "success") {
+                        synth.triggerAttackRelease("C5", "16n", now);
+                        synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                        synth.triggerAttackRelease("G5", "8n", now + 0.16);
+                    } else if (type === "warning") {
+                        synth.triggerAttackRelease("E4", "16n", now);
+                        synth.triggerAttackRelease("Bb3", "8n", now + 0.12);
+                    } else if (type === "celebrate") {
+                        synth.triggerAttackRelease("C5", "16n", now);
+                        synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                        synth.triggerAttackRelease("G5", "16n", now + 0.16);
+                        synth.triggerAttackRelease("C6", "4n", now + 0.24);
+                    } else {
+                        synth.triggerAttackRelease("A4", "32n", now);
+                    }
+                }
+            } catch (err) {
+                // Ignore audio context autoplay errors
+            }
+        }
+
+        function testExternalAudio() {
+            const url = document.getElementById("cfg-audio-url").value.trim();
+            if (!url) {
+                playSoundEffect("celebrate");
+                showToast("Đang phát âm thanh tổng hợp EdTech tích hợp sẵn!", "info");
+                return;
+            }
+            const player = document.getElementById("external-audio-player");
+            player.src = url;
+            player.play()
+                .then(() => showToast("Đang phát âm thanh từ URL bên ngoài!", "success"))
+                .catch(() => {
+                    playSoundEffect("warning");
+                    showToast("Không thể phát URL âm thanh này. Hệ thống sẽ dùng âm thanh tích hợp sẵn.", "warning");
+                });
+        }
+
+        // =====================================================================
+        // MODE & TEACHER TAB NAVIGATION
+        // =====================================================================
+        function switchMainMode(mode) {
+            appState.currentMode = mode;
+            const teacherView = document.getElementById("teacher-view");
+            const studentView = document.getElementById("student-view");
+            const btnTeacher = document.getElementById("btn-mode-teacher");
+            const btnStudent = document.getElementById("btn-mode-student");
+
+            if (mode === "teacher") {
+                teacherView.classList.remove("hidden");
+                studentView.classList.add("hidden");
+                if (btnTeacher) {
+                    btnTeacher.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-cyan-500 text-slate-950 shadow-md";
+                }
+                if (btnStudent) {
+                    btnStudent.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white";
+                }
+            } else {
+                teacherView.classList.add("hidden");
+                studentView.classList.remove("hidden");
+                if (btnStudent) {
+                    btnStudent.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-emerald-500 text-slate-950 shadow-md";
+                }
+                if (btnTeacher) {
+                    btnTeacher.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white";
+                }
+                applyActiveGameToStudentLogin();
+            }
+            playSoundEffect("click");
+        }
+
+        function switchTeacherTab(tabName) {
+            ["builder", "library", "export"].forEach(t => {
+                const sec = document.getElementById(`teacher-tab-${t}`);
+                const btn = document.getElementById(`ttab-btn-${t}`);
+                if (t === tabName) {
+                    sec.classList.remove("hidden");
+                    btn.className = "px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 transition-all";
+                } else {
+                    sec.classList.add("hidden");
+                    btn.className = "px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 bg-slate-900/90 text-slate-300 border border-slate-700 hover:border-cyan-400/50 transition-all";
+                }
+            });
+            if (tabName === "library") renderLibraryGrid();
+            if (tabName === "export") renderExportList();
+        }
+
+        // =====================================================================
+        // TEACHER GAME BUILDER, LIBRARY & STUDENT HTML EXPORT
+        // =====================================================================
+        function updateMediaPreviews() {
+            const bannerInput = document.getElementById("cfg-banner-img").value.trim();
+            const goalInput = document.getElementById("cfg-goal-img").value.trim();
+            const bannerPrev = document.getElementById("preview-banner-img");
+            const goalPrev = document.getElementById("preview-goal-img");
+
+            bannerPrev.onerror = () => { bannerPrev.src = DEFAULT_BANNER_URL; };
+            goalPrev.onerror = () => { goalPrev.src = DEFAULT_GOAL_URL; };
+
+            bannerPrev.src = bannerInput || DEFAULT_BANNER_URL;
+            goalPrev.src = goalInput || DEFAULT_GOAL_URL;
+        }
+
+        function resetBuilderToNew() {
+            document.getElementById("edit-game-id").value = "";
+            document.getElementById("cfg-title").value = "";
+            document.getElementById("cfg-monthly-budget").value = 400000;
+            document.getElementById("cfg-ratio-1").value = 40;
+            document.getElementById("cfg-ratio-2").value = 45;
+            document.getElementById("cfg-ratio-3").value = 15;
+            document.getElementById("cfg-goal-name").value = "Mua bộ truyện Khoa học";
+            document.getElementById("cfg-goal-target").value = 180000;
+            document.getElementById("cfg-banner-img").value = "";
+            document.getElementById("cfg-goal-img").value = "";
+            document.getElementById("cfg-audio-url").value = "";
+            document.getElementById("cfg-sheets-url").value = DEFAULT_SHEETS_WEB_APP_URL;
+
+            appState.builderScenarios = JSON.parse(JSON.stringify(DEFAULT_GAMES[0].scenarios));
+            renderBuilderScenarios();
+            updateMediaPreviews();
+            showToast("Đã tạo mẫu thiết kế game mới!", "info");
+        }
+
+        function loadGameIntoBuilder(gameId, silent = false) {
+            const game = appState.savedGames.find(g => g.id === gameId);
+            if (!game) return;
+
+            document.getElementById("edit-game-id").value = game.id;
+            document.getElementById("cfg-title").value = game.title;
+            document.getElementById("cfg-monthly-budget").value = game.monthlyBudget;
+            document.getElementById("cfg-ratio-1").value = game.ratios[0];
+            document.getElementById("cfg-ratio-2").value = game.ratios[1];
+            document.getElementById("cfg-ratio-3").value = game.ratios[2];
+            document.getElementById("cfg-goal-name").value = game.goalName;
+            document.getElementById("cfg-goal-target").value = game.goalTarget;
+            document.getElementById("cfg-banner-img").value = game.bannerImg === DEFAULT_BANNER_URL ? "" : (game.bannerImg || "");
+            document.getElementById("cfg-goal-img").value = game.goalImg === DEFAULT_GOAL_URL ? "" : (game.goalImg || "");
+            document.getElementById("cfg-audio-url").value = game.audioUrl || "";
+            document.getElementById("cfg-sheets-url").value = game.sheetsWebAppUrl || DEFAULT_SHEETS_WEB_APP_URL;
+
+            appState.builderScenarios = JSON.parse(JSON.stringify(game.scenarios || []));
+            renderBuilderScenarios();
+            updateMediaPreviews();
+            if (!silent) {
+                switchTeacherTab("builder");
+                showToast(`Đang chỉnh sửa: ${game.title}`, "info");
+            }
+        }
+
+        function renderBuilderScenarios() {
+            const container = document.getElementById("builder-scenario-list");
+            if (!container) return;
+            if (!appState.builderScenarios.length) {
+                container.innerHTML = `<div class="text-xs text-slate-400 italic py-2">Chưa có thẻ tình huống nào.</div>`;
+                return;
+            }
+            const typeBadges = {
+                snack: `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">Ăn vặt / Cám dỗ</span>`,
+                essential: `<span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">Thiết yếu</span>`,
+                sharing: `<span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">Sẻ chia</span>`
+            };
+            container.innerHTML = appState.builderScenarios.map((s, idx) => `
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 mb-1">
+                            ${typeBadges[s.type] || typeBadges.snack}
+                            <span class="text-xs font-extrabold text-amber-300">${formatVND(s.amount)}</span>
+                        </div>
+                        <div class="text-xs text-slate-200 truncate">${escapeHTML(s.title)}</div>
+                    </div>
+                    <button type="button" onclick="removeScenarioFromBuilder(${idx})"
+                        class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-xs font-bold shrink-0">
+                        Xóa
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function addScenarioToBuilder() {
+            const title = document.getElementById("new-scen-title").value.trim();
+            const amount = Number(document.getElementById("new-scen-amount").value);
+            const type = document.getElementById("new-scen-type").value;
+
+            if (!title || !amount || amount <= 0) {
+                showToast("Vui lòng nhập nội dung và số tiền hợp lệ cho tình huống!", "warning");
+                return;
+            }
+            appState.builderScenarios.push({ title, amount, type });
+            document.getElementById("new-scen-title").value = "";
+            document.getElementById("new-scen-amount").value = "";
+            renderBuilderScenarios();
+            playSoundEffect("coin");
+            showToast("Đã thêm thẻ tình huống mới!", "success");
+        }
+
+        function removeScenarioFromBuilder(idx) {
+            appState.builderScenarios.splice(idx, 1);
+            renderBuilderScenarios();
+        }
+
+        function collectBuilderGameData() {
+            const title = document.getElementById("cfg-title").value.trim() || "Bài Thực Hành 3 Hũ Tài Chính";
+            const monthlyBudget = Math.max(20000, Number(document.getElementById("cfg-monthly-budget").value) || 400000);
+            const r1 = Number(document.getElementById("cfg-ratio-1").value) || 40;
+            const r2 = Number(document.getElementById("cfg-ratio-2").value) || 45;
+            const r3 = Number(document.getElementById("cfg-ratio-3").value) || 15;
+
+            if (r1 + r2 + r3 !== 100) {
+                showToast(`Tổng tỷ lệ 3 hũ hiện là ${r1 + r2 + r3}%. Vui lòng điều chỉnh để tổng bằng 100%!`, "warning");
+                return null;
+            }
+
+            const existingId = document.getElementById("edit-game-id").value;
+            return {
+                id: existingId || ("game-" + Date.now()),
+                title,
+                monthlyBudget,
+                ratios: [r1, r2, r3],
+                goalName: document.getElementById("cfg-goal-name").value.trim() || "Mua bộ truyện Khoa học",
+                goalTarget: Math.max(10000, Number(document.getElementById("cfg-goal-target").value) || 180000),
+                bannerImg: document.getElementById("cfg-banner-img").value.trim() || DEFAULT_BANNER_URL,
+                goalImg: document.getElementById("cfg-goal-img").value.trim() || DEFAULT_GOAL_URL,
+                audioUrl: document.getElementById("cfg-audio-url").value.trim(),
+                sheetsWebAppUrl: document.getElementById("cfg-sheets-url").value.trim() || DEFAULT_SHEETS_WEB_APP_URL,
+                scenarios: appState.builderScenarios.length
+                    ? JSON.parse(JSON.stringify(appState.builderScenarios))
+                    : JSON.parse(JSON.stringify(DEFAULT_GAMES[0].scenarios))
+            };
+        }
+
+        function saveGameToLibrary() {
+            const gameObj = collectBuilderGameData();
+            if (!gameObj) return null;
+
+            const idx = appState.savedGames.findIndex(g => g.id === gameObj.id);
+            if (idx >= 0) {
+                appState.savedGames[idx] = gameObj;
+            } else {
+                appState.savedGames.unshift(gameObj);
+                document.getElementById("edit-game-id").value = gameObj.id;
+            }
+            appState.activeGame = JSON.parse(JSON.stringify(gameObj));
+            persistSavedGames();
+            renderLibraryGrid();
+            renderExportList();
+            playSoundEffect("success");
+            showToast(`💾 Đã lưu "${gameObj.title}" vào Thư Viện Giáo Viên!`, "success");
+            return gameObj;
+        }
+
+        function saveAndPlayNow() {
+            const saved = saveGameToLibrary();
+            if (!saved) return;
+            appState.student.loggedIn = false;
+            switchMainMode("student");
+        }
+
+        function renderLibraryGrid() {
+            const grid = document.getElementById("game-library-grid");
+            const badge = document.getElementById("library-count-badge");
+            if (badge) badge.textContent = appState.savedGames.length;
+            if (!grid) return;
+
+            grid.innerHTML = appState.savedGames.map(game => `
+                <div class="cyber-card rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="media-frame h-36 border-b border-slate-800">
+                            <img src="${escapeAttr(game.bannerImg || DEFAULT_BANNER_URL)}"
+                                onerror="this.src='${DEFAULT_BANNER_URL}'" alt="Banner" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-4 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] text-cyan-300 font-bold">
+                                <span>Tỷ lệ: ${game.ratios.join("% - ")}%</span>
+                                <span>Ngân sách: ${formatVND(game.monthlyBudget)}</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-white line-clamp-2">${escapeHTML(game.title)}</h3>
+                            <p class="text-xs text-slate-400">🎯 Mục tiêu mẫu: <strong class="text-emerald-300">${escapeHTML(game.goalName)}</strong> (${formatVND(game.goalTarget)})</p>
+                        </div>
+                    </div>
+                    <div class="p-4 pt-0 grid grid-cols-3 gap-2">
+                        <button onclick="playLibraryGame('${game.id}')"
+                            class="py-2 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+                            ▶️ Chơi
+                        </button>
+                        <button onclick="loadGameIntoBuilder('${game.id}')"
+                            class="py-2 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-bold text-xs border border-slate-600">
+                            ✏️ Sửa
+                        </button>
+                        <button onclick="deleteLibraryGame('${game.id}')"
+                            class="py-2 px-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 font-bold text-xs border border-rose-400/30">
+                            🗑️ Xóa
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function playLibraryGame(gameId) {
+            const game = appState.savedGames.find(g => g.id === gameId);
+            if (!game) return;
+            appState.activeGame = JSON.parse(JSON.stringify(game));
+            appState.student.loggedIn = false;
+            switchMainMode("student");
+        }
+
+        function deleteLibraryGame(gameId) {
+            if (appState.savedGames.length <= 1) {
+                showToast("Cần giữ lại ít nhất 1 game trong thư viện!", "warning");
+                return;
+            }
+            appState.savedGames = appState.savedGames.filter(g => g.id !== gameId);
+            persistSavedGames();
+            renderLibraryGrid();
+            renderExportList();
+            showToast("Đã xóa game khỏi thư viện.", "info");
+        }
+
+        function renderExportList() {
+            const list = document.getElementById("export-games-list");
+            if (!list) return;
+
+            list.innerHTML = appState.savedGames.map(game => `
+                <div class="cyber-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            HTML Học Sinh Độc Lập
+                        </span>
+                        <h3 class="text-base font-extrabold text-white">${escapeHTML(game.title)}</h3>
+                        <p class="text-xs text-slate-400">
+                            Ngân sách gợi ý: ${formatVND(game.monthlyBudget)} • Tỷ lệ: ${game.ratios.join("% / ")}%
+                        </p>
+                    </div>
+                    <button onclick="exportStudentHTML('${game.id}')"
+                        class="px-4 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shrink-0">
+                        ⬇️ Tải File HTML Học Sinh
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function exportStudentHTML(gameId) {
+            const game = appState.savedGames.find(g => g.id === gameId) || appState.activeGame;
+            let fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            fullHTML = fullHTML.replace("const STUDENT_ONLY_MODE = false;", "const STUDENT_ONLY_MODE = true;");
+            fullHTML = fullHTML.replace(
+                "const DEFAULT_GAMES = [",
+                `const DEFAULT_GAMES = [${JSON.stringify(game)},`
+            );
+
+            const blob = new Blob([fullHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            const slug = game.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "hoc-sinh";
+            a.href = url;
+            a.download = `hu-chi-tieu-${slug}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            playSoundEffect("celebrate");
+            showToast(`📥 Đã xuất file HTML học sinh cho "${game.title}"!`, "success");
+        }
+
+        async function testSheetsConnection() {
+            const url = document.getElementById("cfg-sheets-url").value.trim();
+            if (!url) {
+                showToast("Vui lòng nhập URL Google Apps Script Web App (/exec)!", "warning");
+                return;
+            }
+            showToast("Đang kiểm tra kết nối tới Google Apps Script...", "info");
+            try {
+                await fetch(url, { method: "GET", mode: "no-cors" });
+                playSoundEffect("success");
+                showToast("✅ Đường dẫn Google Apps Script phản hồi tốt! Sẵn sàng nhận dữ liệu học sinh.", "success");
+            } catch (err) {
+                playSoundEffect("warning");
+                showToast("Không thể kết nối tới URL này. Vui lòng kiểm tra lại đường dẫn /exec.", "warning");
+            }
+        }
+
+        // =====================================================================
+        // STUDENT STEP 1: LOGIN & MONTHLY ALLOWANCE SETUP
+        // =====================================================================
+        function applyActiveGameToStudentLogin() {
+            const game = appState.activeGame || appState.savedGames[0];
+            if (!game) return;
+
+            const loginScreen = document.getElementById("student-login-screen");
+            const gameplayScreen = document.getElementById("student-gameplay-screen");
+
+            if (appState.student.loggedIn) {
+                loginScreen.classList.add("hidden");
+                gameplayScreen.classList.remove("hidden");
+                refreshGameplayUI();
+                return;
+            }
+
+            loginScreen.classList.remove("hidden");
+            gameplayScreen.classList.add("hidden");
+
+            document.getElementById("login-game-title").textContent = game.title;
+            const banner = document.getElementById("login-game-banner");
+            banner.onerror = () => { banner.src = DEFAULT_BANNER_URL; };
+            banner.src = game.bannerImg || DEFAULT_BANNER_URL;
+
+            const allowanceInput = document.getElementById("student-monthly-allowance");
+            if (!allowanceInput.value) allowanceInput.value = game.monthlyBudget;
+            document.getElementById("student-goal-name").value = game.goalName;
+            document.getElementById("student-goal-target").value = game.goalTarget;
+        }
+
+        function handleStudentLogin(event) {
+            event.preventDefault();
+            const fullName = document.getElementById("student-fullname").value.trim();
+            const className = document.getElementById("student-classname").value.trim();
+            const monthlyAllowance = Number(document.getElementById("student-monthly-allowance").value);
+            const goalName = document.getElementById("student-goal-name").value.trim();
+            const goalTarget = Number(document.getElementById("student-goal-target").value);
+
+            if (!fullName || !className) {
+                showToast("Em hãy nhập đầy đủ Họ và tên và Tên lớp nhé!", "warning");
+                return;
+            }
+            if (!monthlyAllowance || monthlyAllowance < 10000) {
+                showToast("Em hãy nhập số tiền ba mẹ cho hằng tháng hợp lệ (tối thiểu 10.000đ)!", "warning");
+                return;
+            }
+
+            const game = appState.activeGame || DEFAULT_GAMES[0];
+            appState.student = {
+                loggedIn: true,
+                fullName,
+                className,
+                monthlyAllowance,
+                isAllocated: false,
+                week: 1,
+                smartScore: 100,
+                jar1Balance: 0,
+                jar2Balance: 0,
+                jar3Balance: 0,
+                weeklyJar1Spent: 0,
+                goalName: goalName || game.goalName,
+                goalTarget: goalTarget || game.goalTarget,
+                goalCelebrated: false,
+                transactions: [],
+                warningsTriggered: [],
+                journalEntries: [],
+                currentScenarioIndex: 0
+            };
+
+            // Initialize Step 2 Numeric Allocation Panel
+            setupNumericAllocationPanel();
+
+            document.getElementById("student-login-screen").classList.add("hidden");
+            document.getElementById("student-gameplay-screen").classList.remove("hidden");
+
+            const goalImg = document.getElementById("gameplay-goal-img");
+            goalImg.onerror = () => { goalImg.src = DEFAULT_GOAL_URL; };
+            goalImg.src = game.goalImg || DEFAULT_GOAL_URL;
+
+            selectPurchaseJar(1);
+            refreshGameplayUI();
+            playSoundEffect("coin");
+            showToast(`Chào mừng ${fullName} (${className})! Hãy nhập số tiền chia vào 3 hũ ở Bước 2.`, "success");
+        }
+
+        function logoutStudent() {
+            appState.student.loggedIn = false;
+            applyActiveGameToStudentLogin();
+            playSoundEffect("click");
+        }
+
+        // =====================================================================
+        // STUDENT STEP 2: NUMERIC ALLOCATION INTO 3 JARS
+        // =====================================================================
+        function setupNumericAllocationPanel() {
+            const st = appState.student;
+            const game = appState.activeGame || DEFAULT_GAMES[0];
+            const [r1, r2, r3] = game.ratios;
+            const total = st.monthlyAllowance;
+
+            const sug1 = Math.round((total * r1) / 100);
+            const sug2 = Math.round((total * r2) / 100);
+            const sug3 = total - sug1 - sug2;
+
+            document.getElementById("allocation-panel").classList.remove("hidden");
+            document.getElementById("unallocated-amount").textContent = formatVND(total);
+            document.getElementById("suggested-ratio-text").textContent = `${r1}% - ${r2}% - ${r3}%`;
+
+            document.getElementById("hint-alloc-1").textContent = `Gợi ý ${r1}%: ${formatVND(sug1)}`;
+            document.getElementById("hint-alloc-2").textContent = `Gợi ý ${r2}%: ${formatVND(sug2)}`;
+            document.getElementById("hint-alloc-3").textContent = `Gợi ý ${r3}%: ${formatVND(sug3)}`;
+
+            document.getElementById("input-alloc-1").value = "";
+            document.getElementById("input-alloc-2").value = "";
+            document.getElementById("input-alloc-3").value = "";
+            updateAllocationLiveSummary();
+        }
+
+        function fillSuggestedAllocationNumbers() {
+            const total = appState.student.monthlyAllowance;
+            const game = appState.activeGame || DEFAULT_GAMES[0];
+            const [r1, r2] = game.ratios;
+
+            const sug1 = Math.round((total * r1) / 100);
+            const sug2 = Math.round((total * r2) / 100);
+            const sug3 = total - sug1 - sug2;
+
+            document.getElementById("input-alloc-1").value = sug1;
+            document.getElementById("input-alloc-2").value = sug2;
+            document.getElementById("input-alloc-3").value = sug3;
+            updateAllocationLiveSummary();
+            playSoundEffect("click");
+        }
+
+        function updateAllocationLiveSummary() {
+            const total = appState.student.monthlyAllowance;
+            const v1 = Math.max(0, Number(document.getElementById("input-alloc-1").value) || 0);
+            const v2 = Math.max(0, Number(document.getElementById("input-alloc-2").value) || 0);
+            const v3 = Math.max(0, Number(document.getElementById("input-alloc-3").value) || 0);
+
+            const sum = v1 + v2 + v3;
+            const diff = total - sum;
+
+            const pct1 = total > 0 ? Math.round((v1 / total) * 100) : 0;
+            const pct2 = total > 0 ? Math.round((v2 / total) * 100) : 0;
+            const pct3 = total > 0 ? Math.round((v3 / total) * 100) : 0;
+
+            document.getElementById("live-pct-1").textContent = `${pct1}%`;
+            document.getElementById("live-pct-2").textContent = `${pct2}%`;
+            document.getElementById("live-pct-3").textContent = `${pct3}%`;
+
+            document.getElementById("alloc-entered-total").textContent = formatVND(sum);
+            const statusEl = document.getElementById("alloc-remaining-status");
+
+            if (diff === 0) {
+                statusEl.className = "ml-1 font-extrabold text-emerald-400";
+                statusEl.textContent = "✅ Đã chia đủ 100% số tiền ba mẹ cho!";
+            } else if (diff > 0) {
+                statusEl.className = "ml-1 font-bold text-amber-300";
+                statusEl.textContent = `Còn lại chưa chia: ${formatVND(diff)}`;
+            } else {
+                statusEl.className = "ml-1 font-bold text-rose-400";
+                statusEl.textContent = `⚠️ Vượt quá ngân sách: ${formatVND(Math.abs(diff))}`;
+            }
+        }
+
+        function confirmNumericAllocation() {
+            const st = appState.student;
+            const total = st.monthlyAllowance;
+            const v1 = Number(document.getElementById("input-alloc-1").value) || 0;
+            const v2 = Number(document.getElementById("input-alloc-2").value) || 0;
+            const v3 = Number(document.getElementById("input-alloc-3").value) || 0;
+
+            if (v1 < 0 || v2 < 0 || v3 < 0) {
+                showToast("Số tiền chia vào mỗi hũ không được âm!", "warning");
+                return;
+            }
+            if (v1 + v2 + v3 !== total) {
+                playSoundEffect("warning");
+                showToast(`Tổng 3 hũ đang là ${formatVND(v1 + v2 + v3)}, chưa khớp với ${formatVND(total)} ba mẹ cho!`, "warning");
+                return;
+            }
+
+            st.jar1Balance = v1;
+            st.jar2Balance = v2;
+            st.jar3Balance = v3;
+            st.isAllocated = true;
+
+            document.getElementById("allocation-panel").classList.add("hidden");
+            addTransactionLog(
+                `💰 Chia ${formatVND(total)} vào 3 hũ: Thiết yếu (${formatVND(v1)}), Mục tiêu (${formatVND(v2)}), Sẻ chia (${formatVND(v3)})`,
+                "smart"
+            );
+            playSoundEffect("celebrate");
+            showToast("🎉 Tuyệt vời! Tiền đã được nạp vào 3 hũ. Giờ em có thể thử mua đồ ở Bước 3!", "success");
+            refreshGameplayUI();
+        }
+
+        // =====================================================================
+        // STUDENT STEP 3: PURCHASE ITEM & SMART WARNING ENGINE
+        // =====================================================================
+        function selectPurchaseJar(jarNum) {
+            appState.selectedPurchaseJar = jarNum;
+            [1, 2, 3].forEach(num => {
+                const btn = document.getElementById(`select-jar-btn-${num}`);
+                const chk = document.getElementById(`select-jar-check-${num}`);
+                if (num === jarNum) {
+                    const activeBorder = num === 1 ? "border-cyan-400 bg-cyan-950/45" : (num === 2 ? "border-emerald-400 bg-emerald-950/45" : "border-purple-400 bg-purple-950/45");
+                    btn.className = `p-3.5 rounded-2xl border-2 ${activeBorder} text-left transition-all flex items-center justify-between`;
+                    chk.textContent = "●";
+                    chk.className = "text-cyan-300 font-extrabold text-base";
+                } else {
+                    btn.className = "p-3.5 rounded-2xl border border-slate-700 bg-slate-950/70 hover:border-slate-500 text-left transition-all flex items-center justify-between";
+                    chk.textContent = "○";
+                    chk.className = "text-slate-600 font-extrabold text-base";
+                }
+            });
+        }
+
+        function quickFillPurchase(jarNum, itemName, itemPrice) {
+            selectPurchaseJar(jarNum);
+            document.getElementById("buy-item-name").value = itemName;
+            document.getElementById("buy-item-price").value = itemPrice;
+            playSoundEffect("click");
+            showToast(`Đã điền sẵn "${itemName}" (${formatVND(itemPrice)}). Bấm nút Mua & Kiểm Tra Cảnh Báo!`, "info");
+        }
+
+        function isImpulseOrSnackItem(text) {
+            const lower = text.toLowerCase();
+            const keywords = [
+                "ăn vặt", "trà sữa", "bánh tráng", "snack", "nước ngọt", "kem", "kẹo",
+                "xúc xích", "gà rán", "game", "nạp thẻ", "đồ chơi", "sticker", "bimbim"
+            ];
+            return keywords.some(kw => lower.includes(kw));
+        }
+
+        function evaluateAndProcessPurchase() {
+            const st = appState.student;
+            if (!st.isAllocated) {
+                playSoundEffect("warning");
+                showToast("Em hãy hoàn thành Bước 2 (Chia tiền vào 3 hũ) trước khi mua sắm nhé!", "warning");
+                return;
+            }
+
+            const jarNum = appState.selectedPurchaseJar;
+            const itemName = document.getElementById("buy-item-name").value.trim();
+            const itemPrice = Number(document.getElementById("buy-item-price").value);
+
+            if (!itemName) {
+                showToast("Em hãy nhập tên món đồ hoặc khoản muốn chi!", "warning");
+                return;
+            }
+            if (!itemPrice || itemPrice <= 0) {
+                showToast("Em hãy nhập giá tiền hợp lệ lớn hơn 0đ!", "warning");
+                return;
+            }
+
+            // JAR 2: HŨ MỤC TIÊU & ĐỂ DÀNH -> Always show 2-week goal delay reflection modal
+            if (jarNum === 2) {
+                if (itemPrice > st.jar2Balance) {
+                    playSoundEffect("warning");
+                    showToast(`Số dư Hũ Mục Tiêu chỉ còn ${formatVND(st.jar2Balance)}, không đủ để chi ${formatVND(itemPrice)}!`, "warning");
+                    return;
+                }
+                triggerGoalJarSnackWithdrawal(itemName, itemPrice);
+                return;
+            }
+
+            // JAR 1: HŨ THIẾT YẾU
+            if (jarNum === 1) {
+                if (itemPrice > st.jar1Balance) {
+                    playSoundEffect("warning");
+                    showToast(`Số dư Hũ Thiết Yếu chỉ còn ${formatVND(st.jar1Balance)}, không đủ để chi ${formatVND(itemPrice)}!`, "warning");
+                    return;
+                }
+                const weeklyLimit = Math.round(st.monthlyAllowance * 0.40);
+                const projectedWeekly = st.weeklyJar1Spent + itemPrice;
+
+                if (isImpulseOrSnackItem(itemName)) {
+                    openPurchaseAdvisoryModal(
+                        1,
+                        "Hũ Thiết Yếu",
+                        itemName,
+                        itemPrice,
+                        "⚠️ Cảnh Báo Chi Tiêu Đồ Ăn Vặt",
+                        `"${itemName}" thuộc nhóm đồ ăn vặt / tiêu dùng không thiết yếu. Nếu dùng Hũ Thiết Yếu cho khoản này, em có thể thiếu tiền mua bút, thước, vở nháp hoặc ăn sáng khi ở lại trường sinh hoạt CLB!`
+                    );
+                    return;
+                }
+
+                if (projectedWeekly > weeklyLimit) {
+                    openPurchaseAdvisoryModal(
+                        1,
+                        "Hũ Thiết Yếu",
+                        itemName,
+                        itemPrice,
+                        "🟠 Cảnh Báo Vượt Ngưỡng 40% Ngân Sách Tháng",
+                        `Nếu chi thêm ${formatVND(itemPrice)} cho "${itemName}", tổng chi tuần này của em sẽ lên tới ${formatVND(projectedWeekly)} (vượt ngưỡng an toàn 40% là ${formatVND(weeklyLimit)}) và thanh trạng thái sẽ chuyển sang MÀU CAM CẢNH BÁO!`
+                    );
+                    return;
+                }
+
+                spendFromJar1(itemName, itemPrice);
+                document.getElementById("buy-item-name").value = "";
+                document.getElementById("buy-item-price").value = "";
+                return;
+            }
+
+            // JAR 3: HŨ SẺ CHIA & TRẢI NGHIỆM
+            if (jarNum === 3) {
+                if (itemPrice > st.jar3Balance) {
+                    playSoundEffect("warning");
+                    showToast(`Số dư Hũ Sẻ Chia chỉ còn ${formatVND(st.jar3Balance)}, không đủ để chi ${formatVND(itemPrice)}!`, "warning");
+                    return;
+                }
+
+                if (isImpulseOrSnackItem(itemName)) {
+                    openPurchaseAdvisoryModal(
+                        3,
+                        "Hũ Sẻ Chia & Trải Nghiệm",
+                        itemName,
+                        itemPrice,
+                        "💜 Nhắc Nhở Ý Nghĩa Hũ Sẻ Chia",
+                        `Hũ Sẻ Chia & Trải Nghiệm dành cho phong trào Kế hoạch nhỏ, Quỹ khuyến học, ủng hộ bạn khó khăn hoặc tự thưởng lành mạnh cuối tháng. Em có chắc muốn dùng khoản này cho "${itemName}" không?`
+                    );
+                    return;
+                }
+
+                spendFromJar3(itemName, itemPrice);
+                document.getElementById("buy-item-name").value = "";
+                document.getElementById("buy-item-price").value = "";
+            }
+        }
+
+        function openPurchaseAdvisoryModal(jarNum, jarName, itemName, itemPrice, title, message) {
+            appState.pendingAdvisoryPurchase = { jarNum, jarName, itemName, itemPrice, title };
+            document.getElementById("advisory-modal-title").textContent = title;
+            document.getElementById("advisory-modal-message").textContent = message;
+            document.getElementById("advisory-jar-name").textContent = jarName;
+            document.getElementById("advisory-item-price").textContent = formatVND(itemPrice);
+            document.getElementById("purchase-advisory-modal").classList.remove("hidden");
+            playSoundEffect("warning");
+        }
+
+        function cancelAdvisoryPurchase() {
+            const pending = appState.pendingAdvisoryPurchase;
+            if (pending) {
+                appState.student.smartScore += 5;
+                appState.student.warningsTriggered.push(
+                    `[${pending.title}] Dự định chi ${formatVND(pending.itemPrice)} (${pending.itemName}) từ ${pending.jarName} -> Đã dừng lại (+5 điểm thông thái)`
+                );
+                addTransactionLog(`🛡️ Đã dừng lại trước cảnh báo "${pending.itemName}" (+5 ⭐)`, "smart");
+            }
+            appState.pendingAdvisoryPurchase = null;
+            closeModal("purchase-advisory-modal");
+            playSoundEffect("success");
+            showToast("👍 Quyết định rất sáng suốt! Em đã giữ lại tiền cho những nhu cầu xứng đáng hơn (+5 ⭐).", "success");
+            refreshGameplayUI();
+        }
+
+        function confirmAdvisoryPurchase() {
+            const pending = appState.pendingAdvisoryPurchase;
+            if (!pending) return;
+
+            appState.student.warningsTriggered.push(
+                `[${pending.title}] Vẫn quyết định chi ${formatVND(pending.itemPrice)} (${pending.itemName}) từ ${pending.jarName}`
+            );
+
+            if (pending.jarNum === 1) {
+                spendFromJar1(pending.itemName, pending.itemPrice);
+            } else if (pending.jarNum === 3) {
+                spendFromJar3(pending.itemName, pending.itemPrice);
+            }
+
+            document.getElementById("buy-item-name").value = "";
+            document.getElementById("buy-item-price").value = "";
+            appState.pendingAdvisoryPurchase = null;
+            closeModal("purchase-advisory-modal");
+        }
+
+        // =====================================================================
+        // JAR 1, JAR 2 (2-WEEK DELAY GUARDRAIL) & JAR 3 ACTIONS
+        // =====================================================================
+        function spendFromJar1(itemName, amount) {
+            const st = appState.student;
+            if (!st.isAllocated) {
+                showToast("Em hãy phân bổ tiền vào 3 hũ ở Bước 2 trước nhé!", "warning");
+                return;
+            }
+            if (amount > st.jar1Balance) {
+                playSoundEffect("warning");
+                showToast(`Hũ Thiết Yếu không đủ tiền (Còn ${formatVND(st.jar1Balance)})!`, "warning");
+                return;
+            }
+
+            st.jar1Balance -= amount;
+            st.weeklyJar1Spent += amount;
+
+            const weeklyLimit = Math.round(st.monthlyAllowance * 0.40);
+            if (st.weeklyJar1Spent > weeklyLimit) {
+                const warnMsg = `Cảnh báo màu cam: Chi tiêu Hũ Thiết Yếu tuần ${st.week} đạt ${formatVND(st.weeklyJar1Spent)} (vượt 40% ngân sách tháng = ${formatVND(weeklyLimit)})`;
+                if (!st.warningsTriggered.includes(warnMsg)) {
+                    st.warningsTriggered.push(warnMsg);
+                }
+                playSoundEffect("warning");
+                showToast("🟠 Cảnh báo: Tổng chi tuần đã vượt 40% ngân sách tháng! Thanh trạng thái chuyển màu cam.", "warning");
+            } else {
+                playSoundEffect("coin");
+                showToast(`Đã chi ${formatVND(amount)} từ Hũ Thiết Yếu cho "${itemName}".`, "info");
+            }
+
+            addTransactionLog(`🛒 Hũ Thiết Yếu: -${formatVND(amount)} (${itemName})`, "spend");
+            refreshGameplayUI();
+        }
+
+        /**
+         * Core Requirement: Exact 2-Week Goal Delay Reflection Message when withdrawing from Jar 2
+         */
+        function triggerGoalJarSnackWithdrawal(itemName, amount) {
+            const st = appState.student;
+            if (!st.isAllocated) {
+                showToast("Em hãy phân bổ tiền vào 3 hũ ở Bước 2 trước nhé!", "warning");
+                return;
+            }
+            if (amount > st.jar2Balance) {
+                playSoundEffect("warning");
+                showToast(`Hũ Mục Tiêu chỉ còn ${formatVND(st.jar2Balance)}, không đủ số tiền này!`, "warning");
+                return;
+            }
+
+            appState.pendingGoalWithdraw = { itemName, amount };
+            const exactMessage = `"Nếu chi khoản này, mục tiêu [${st.goalName}] của bạn sẽ bị chậm lại 2 tuần. Bạn có chắc chắn muốn chi không?"`;
+
+            document.getElementById("goal-warning-exact-message").textContent = exactMessage;
+            document.getElementById("warn-withdraw-item").textContent = itemName;
+            document.getElementById("warn-withdraw-amount").textContent = formatVND(amount);
+            document.getElementById("goal-warning-modal").classList.remove("hidden");
+            playSoundEffect("warning");
+        }
+
+        function cancelGoalWithdrawal() {
+            const pending = appState.pendingGoalWithdraw;
+            const st = appState.student;
+            if (pending) {
+                st.smartScore += 10;
+                st.warningsTriggered.push(
+                    `Cảnh báo chậm mục tiêu 2 tuần (${pending.itemName} - ${formatVND(pending.amount)}) -> Đã dừng lại bảo vệ mục tiêu [${st.goalName}] (+10 điểm)`
+                );
+                addTransactionLog(`🛡️ Dừng lại không rút ${formatVND(pending.amount)} (${pending.itemName}) -> Bảo vệ mục tiêu [${st.goalName}] (+10 ⭐)`, "smart");
+            }
+            appState.pendingGoalWithdraw = null;
+            closeModal("goal-warning-modal");
+            playSoundEffect("celebrate");
+            showToast(`🌟 Tuyệt vời! Em đã bảo vệ mục tiêu "${st.goalName}" không bị chậm 2 tuần (+10 ⭐)!`, "success");
+            refreshGameplayUI();
+        }
+
+        function confirmGoalWithdrawal() {
+            const pending = appState.pendingGoalWithdraw;
+            const st = appState.student;
+            if (!pending) return;
+
+            st.jar2Balance = Math.max(0, st.jar2Balance - pending.amount);
+            st.smartScore = Math.max(0, st.smartScore - 10);
+            st.warningsTriggered.push(
+                `Cảnh báo chậm mục tiêu 2 tuần (${pending.itemName} - ${formatVND(pending.amount)}) -> Vẫn chi từ Hũ Mục Tiêu [${st.goalName}] (-10 điểm)`
+            );
+            addTransactionLog(`⚠️ Đã rút ${formatVND(pending.amount)} từ Hũ Mục Tiêu cho "${pending.itemName}" (Mục tiêu chậm 2 tuần)`, "warn");
+
+            document.getElementById("buy-item-name").value = "";
+            document.getElementById("buy-item-price").value = "";
+            appState.pendingGoalWithdraw = null;
+            closeModal("goal-warning-modal");
+            playSoundEffect("warning");
+            showToast(`Đã rút ${formatVND(pending.amount)}. Mục tiêu "${st.goalName}" của em bị chậm lại 2 tuần.`, "warning");
+            refreshGameplayUI();
+        }
+
+        function spendFromJar3(itemName, amount) {
+            const st = appState.student;
+            if (!st.isAllocated) {
+                showToast("Em hãy phân bổ tiền vào 3 hũ ở Bước 2 trước nhé!", "warning");
+                return;
+            }
+            if (amount > st.jar3Balance) {
+                playSoundEffect("warning");
+                showToast(`Hũ Sẻ Chia chỉ còn ${formatVND(st.jar3Balance)}!`, "warning");
+                return;
+            }
+
+            st.jar3Balance -= amount;
+            st.smartScore += 5;
+            st.journalEntries.unshift(`💜 Đã chi ${formatVND(amount)}: ${itemName}`);
+            addTransactionLog(`💜 Hũ Sẻ Chia: -${formatVND(amount)} (${itemName}) (+5 ⭐)`, "smart");
+            renderJournalList();
+            playSoundEffect("success");
+            showToast(`💜 Cảm ơn tấm lòng sẻ chia của em! (+5 ⭐)`, "success");
+            refreshGameplayUI();
+        }
+
+        function addJournalEntry() {
+            const input = document.getElementById("deed-journal-input");
+            const text = input.value.trim();
+            if (!text) return;
+            appState.student.journalEntries.unshift(`✍️ ${text}`);
+            input.value = "";
+            renderJournalList();
+            playSoundEffect("coin");
+            showToast("Đã lưu vào Nhật kí việc làm ý nghĩa!", "success");
+        }
+
+        function renderJournalList() {
+            const list = document.getElementById("deed-journal-list");
+            if (!list) return;
+            const entries = appState.student.journalEntries;
+            if (!entries.length) {
+                list.innerHTML = `<div class="text-slate-400 italic">Chưa có dòng nhật kí nào. Hãy sẻ chia và ghi lại nhé!</div>`;
+                return;
+            }
+            list.innerHTML = entries.map(e => `<div class="p-1.5 rounded bg-slate-950/80 border border-purple-500/20">${escapeHTML(e)}</div>`).join("");
+        }
+
+        // =====================================================================
+        // CUSTOM MODALS, WEEKLY PROGRESSION & SCENARIO CHALLENGES
+        // =====================================================================
+        function openCustomSpendModal(jarNum) {
+            openGenericModal("✏️ Nhập Khoản Chi Thiết Yếu", `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Tên khoản chi</label>
+                        <input type="text" id="modal-custom-item" placeholder="VD: Mua compa và thước kẻ"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Số tiền (VNĐ)</label>
+                        <input type="number" id="modal-custom-amt" min="1000" step="1000" placeholder="20000"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-cyan-300 font-bold">
+                    </div>
+                    <button onclick="submitCustomSpendModal()"
+                        class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm">
+                        Xác Nhận Chi Tiêu
+                    </button>
+                </div>
+            `);
+        }
+
+        function submitCustomSpendModal() {
+            const item = document.getElementById("modal-custom-item").value.trim() || "Khoản chi thiết yếu";
+            const amt = Number(document.getElementById("modal-custom-amt").value);
+            if (!amt || amt <= 0) {
+                showToast("Vui lòng nhập số tiền hợp lệ!", "warning");
+                return;
+            }
+            closeModal("generic-modal");
+            spendFromJar1(item, amt);
+        }
+
+        function openCustomGoalWithdrawModal() {
+            openGenericModal("💸 Rút Tiền Từ Hũ Mục Tiêu", `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Em muốn rút tiền để mua gì?</label>
+                        <input type="text" id="modal-goal-w-item" placeholder="VD: Mua đồ ăn vặt cùng bạn"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Số tiền muốn rút (VNĐ)</label>
+                        <input type="number" id="modal-goal-w-amt" min="1000" step="1000" placeholder="30000"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-rose-300 font-bold">
+                    </div>
+                    <button onclick="submitCustomGoalWithdrawModal()"
+                        class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm">
+                        Tiếp Tục Kiểm Tra
+                    </button>
+                </div>
+            `);
+        }
+
+        function submitCustomGoalWithdrawModal() {
+            const item = document.getElementById("modal-goal-w-item").value.trim() || "Mua đồ ăn vặt";
+            const amt = Number(document.getElementById("modal-goal-w-amt").value);
+            if (!amt || amt <= 0) {
+                showToast("Vui lòng nhập số tiền hợp lệ!", "warning");
+                return;
+            }
+            closeModal("generic-modal");
+            triggerGoalJarSnackWithdrawal(item, amt);
+        }
+
+        function openEditGoalModal() {
+            const st = appState.student;
+            openGenericModal("🎯 Cập Nhật Mục Tiêu Tiết Kiệm", `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Tên mục tiêu mới</label>
+                        <input type="text" id="modal-edit-gname" value="${escapeAttr(st.goalName)}"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Số tiền đích (VNĐ)</label>
+                        <input type="number" id="modal-edit-gtarget" value="${st.goalTarget}" min="10000" step="5000"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-emerald-300 font-bold">
+                    </div>
+                    <button onclick="saveEditedGoal()"
+                        class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">
+                        Lưu Mục Tiêu
+                    </button>
+                </div>
+            `);
+        }
+
+        function saveEditedGoal() {
+            const name = document.getElementById("modal-edit-gname").value.trim();
+            const target = Number(document.getElementById("modal-edit-gtarget").value);
+            if (!name || !target || target <= 0) {
+                showToast("Vui lòng nhập tên và số tiền đích hợp lệ!", "warning");
+                return;
+            }
+            appState.student.goalName = name;
+            appState.student.goalTarget = target;
+            appState.student.goalCelebrated = false;
+            closeModal("generic-modal");
+            refreshGameplayUI();
+            showToast("Đã cập nhật mục tiêu tiết kiệm!", "success");
+        }
+
+        function openScenarioChallenge() {
+            const st = appState.student;
+            if (!st.isAllocated) {
+                showToast("Em hãy hoàn thành Bước 2 (Chia tiền vào 3 hũ) trước khi mở thử thách nhé!", "warning");
+                return;
+            }
+            const game = appState.activeGame || DEFAULT_GAMES[0];
+            const scenarios = game.scenarios || DEFAULT_GAMES[0].scenarios;
+            const scen = scenarios[st.currentScenarioIndex % scenarios.length];
+            st.currentScenarioIndex++;
+
+            document.getElementById("scen-modal-title").textContent = scen.title;
+            document.getElementById("scen-modal-amount").textContent = formatVND(scen.amount);
+
+            const actionsBox = document.getElementById("scen-modal-actions");
+            actionsBox.innerHTML = `
+                <button onclick="closeModal('scenario-modal'); spendFromJar1('${escapeAttr(scen.title)}', ${scen.amount})"
+                    class="w-full p-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-left text-xs font-bold text-cyan-200">
+                    1️⃣ Chi từ Hũ Thiết Yếu (-${formatVND(scen.amount)})
+                </button>
+                <button onclick="closeModal('scenario-modal'); triggerGoalJarSnackWithdrawal('${escapeAttr(scen.title)}', ${scen.amount})"
+                    class="w-full p-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-left text-xs font-bold text-rose-200">
+                    2️⃣ Rút từ Hũ Mục Tiêu & Để Dành (-${formatVND(scen.amount)})
+                </button>
+                <button onclick="closeModal('scenario-modal'); spendFromJar3('${escapeAttr(scen.title)}', ${scen.amount})"
+                    class="w-full p-3 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-left text-xs font-bold text-purple-200">
+                    3️⃣ Chi từ Hũ Sẻ Chia & Trải Nghiệm (-${formatVND(scen.amount)})
+                </button>
+                <button onclick="closeModal('scenario-modal'); showToast('Em đã chọn bỏ qua khoản chi này để tiết kiệm!', 'success')"
+                    class="w-full p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-center text-xs font-semibold text-slate-300">
+                    ⏭️ Không mua / Bỏ qua tình huống này
+                </button>
+            `;
+            document.getElementById("scenario-modal").classList.remove("hidden");
+            playSoundEffect("click");
+        }
+
+        function advanceToNextWeek() {
+            const st = appState.student;
+            if (!st.isAllocated) {
+                showToast("Em hãy chia tiền vào 3 hũ ở Bước 2 trước nhé!", "warning");
+                return;
+            }
+            if (st.week < 4) {
+                st.week += 1;
+                st.weeklyJar1Spent = 0;
+                addTransactionLog(`📅 Chuyển sang Tuần ${st.week}/4 (Hạn mức chi thiết yếu tuần được làm mới)`, "info");
+                playSoundEffect("coin");
+                showToast(`📅 Đã sang Tuần ${st.week} / 4! Hãy tiếp tục quản lý chi tiêu thông minh nhé.`, "info");
+            } else {
+                playSoundEffect("celebrate");
+                showToast("🎉 Em đã hoàn thành đủ 4 tuần của tháng! Hãy bấm Gửi Kết Quả Tuần Lên Google Sheet nhé!", "success");
+            }
+            refreshGameplayUI();
+        }
+
+        // =====================================================================
+        // REFRESH ALL UI BARS, JARS & GOAL PROGRESS
+        // =====================================================================
+        function refreshGameplayUI() {
+            const st = appState.student;
+            const game = appState.activeGame || DEFAULT_GAMES[0];
+            const weeklyLimit = Math.round(st.monthlyAllowance * 0.40);
+
+            document.getElementById("hud-student-name").textContent = st.fullName;
+            document.getElementById("hud-student-class").textContent = st.className;
+            document.getElementById("hud-monthly-budget").textContent = formatVND(st.monthlyAllowance);
+            document.getElementById("hud-weekly-limit").textContent = formatVND(weeklyLimit);
+            document.getElementById("hud-week-display").textContent = `Tuần ${st.week} / 4`;
+            document.getElementById("hud-smart-score").textContent = `${st.smartScore} ⭐`;
+
+            // Update Jar Selector Buttons in Step 3
+            document.getElementById("select-jar-bal-1").textContent = formatVND(st.jar1Balance);
+            document.getElementById("select-jar-bal-2").textContent = formatVND(st.jar2Balance);
+            document.getElementById("select-jar-bal-3").textContent = formatVND(st.jar3Balance);
+
+            // Jar 1 UI & Orange Warning Bar (>40% monthly budget)
+            document.getElementById("jar1-ratio-label").textContent = `${game.ratios[0]}%`;
+            document.getElementById("jar1-balance").textContent = formatVND(st.jar1Balance);
+            document.getElementById("jar1-weekly-spent-text").textContent = `${formatVND(st.weeklyJar1Spent)} / ${formatVND(weeklyLimit)}`;
+
+            const j1FillPct = st.monthlyAllowance > 0 ? Math.min(100, Math.round((st.jar1Balance / st.monthlyAllowance) * 100)) : 0;
+            document.getElementById("jar1-liquid").style.height = `${j1FillPct}%`;
+
+            const spendRatioPct = weeklyLimit > 0 ? Math.min(100, Math.round((st.weeklyJar1Spent / weeklyLimit) * 100)) : 0;
+            const statusBar = document.getElementById("jar1-status-bar");
+            const statusBox = document.getElementById("jar1-status-box");
+            const alertMsg = document.getElementById("jar1-alert-message");
+
+            statusBar.style.width = `${spendRatioPct}%`;
+            if (st.weeklyJar1Spent > weeklyLimit) {
+                statusBar.className = "h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-500";
+                statusBox.className = "p-3.5 rounded-2xl bg-orange-950/45 border-2 border-orange-400 mb-4 warning-orange-active transition-all";
+                alertMsg.className = "text-[11px] text-orange-200 font-bold mt-2 leading-relaxed";
+                alertMsg.textContent = "🟠 CẢNH BÁO MÀU CAM: Tổng chi trong tuần đã vượt quá 40% ngân sách tháng! Em hãy tự hãm lại các khoản chi vặt.";
+            } else {
+                statusBar.className = "h-full rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-500";
+                statusBox.className = "p-3.5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 mb-4 transition-all";
+                alertMsg.className = "text-[11px] text-slate-400 mt-2 leading-relaxed";
+                alertMsg.textContent = "Dùng mua bút, thước, vở nháp khi hết; ăn sáng phụ hoặc nước uống khi ở lại trường sinh hoạt CLB.";
+            }
+
+            // Jar 2 UI & Auto-Calculated Weeks Remaining + Confetti at 100%
+            document.getElementById("jar2-ratio-label").textContent = `${game.ratios[1]}%`;
+            document.getElementById("gameplay-goal-name").textContent = st.goalName;
+            document.getElementById("jar2-balance").textContent = formatVND(st.jar2Balance);
+            document.getElementById("gameplay-goal-target").textContent = formatVND(st.goalTarget);
+
+            const goalPct = st.goalTarget > 0 ? Math.min(100, Math.round((st.jar2Balance / st.goalTarget) * 100)) : 0;
+            document.getElementById("jar2-progress-percent").textContent = `${goalPct}%`;
+            document.getElementById("jar2-vessel-pct").textContent = `${goalPct}%`;
+            document.getElementById("jar2-progress-bar").style.width = `${goalPct}%`;
+            document.getElementById("jar2-liquid").style.height = `${goalPct}%`;
+
+            const weeksEl = document.getElementById("jar2-weeks-remaining");
+            if (goalPct >= 100) {
+                weeksEl.className = "mt-2 text-xs font-extrabold text-emerald-300 flex items-center gap-1.5";
+                weeksEl.innerHTML = `<span>🎉</span><span>CHÚC MỪNG! Em đã chạm đích 100% mục tiêu "${escapeHTML(st.goalName)}"!</span>`;
+                if (!st.goalCelebrated && st.isAllocated) {
+                    st.goalCelebrated = true;
+                    triggerConfettiCelebration();
+                    playSoundEffect("celebrate");
+                    showToast(`🎊 CHÚC MỪNG! Em đã đạt 100% mục tiêu "${st.goalName}"!`, "success");
+                }
+            } else {
+                const remainingAmt = Math.max(0, st.goalTarget - st.jar2Balance);
+                const weeklySaveRate = Math.max(10000, Math.round((st.monthlyAllowance * (game.ratios[1] / 100)) / 4));
+                const weeksNeeded = Math.ceil(remainingAmt / weeklySaveRate);
+                weeksEl.className = "mt-2 text-xs font-semibold text-amber-300 flex items-center gap-1.5";
+                weeksEl.innerHTML = `<span>⏳</span><span>Dự kiến còn khoảng <strong>${weeksNeeded} tuần</strong> nữa để hoàn thành mục tiêu</span>`;
+            }
+
+            // Jar 3 UI
+            document.getElementById("jar3-ratio-label").textContent = `${game.ratios[2]}%`;
+            document.getElementById("jar3-balance").textContent = formatVND(st.jar3Balance);
+            const j3FillPct = st.monthlyAllowance > 0 ? Math.min(100, Math.round((st.jar3Balance / st.monthlyAllowance) * 100)) : 0;
+            document.getElementById("jar3-liquid").style.height = `${j3FillPct}%`;
+
+            renderTransactionLog();
+        }
+
+        function addTransactionLog(text, type = "info") {
+            const time = new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+            appState.student.transactions.unshift({ time, text, type });
+        }
+
+        function renderTransactionLog() {
+            const list = document.getElementById("transaction-log-list");
+            const countLabel = document.getElementById("tx-count-label");
+            const txs = appState.student.transactions;
+            if (countLabel) countLabel.textContent = `${txs.length} hoạt động`;
+            if (!list) return;
+
+            if (!txs.length) {
+                list.innerHTML = `<div class="text-slate-400 italic py-2">Bắt đầu bằng cách phân bổ tiền tiêu vặt vào 3 hũ ở phía trên!</div>`;
+                return;
+            }
+            const colorMap = {
+                smart: "border-emerald-500/30 bg-emerald-950/20 text-emerald-200",
+                warn: "border-rose-500/30 bg-rose-950/20 text-rose-200",
+                spend: "border-cyan-500/30 bg-cyan-950/20 text-cyan-100",
+                info: "border-slate-700 bg-slate-900/80 text-slate-200"
+            };
+            list.innerHTML = txs.map(t => `
+                <div class="p-2.5 rounded-xl border ${colorMap[t.type] || colorMap.info} flex items-center justify-between gap-2">
+                    <span>${escapeHTML(t.text)}</span>
+                    <span class="text-[10px] text-slate-400 shrink-0">${t.time}</span>
+                </div>
+            `).join("");
+        }
+
+        // =====================================================================
+        // GOOGLE SHEETS WEEKLY SUBMISSION
+        // =====================================================================
+        async function submitResultsToGoogleSheets() {
+            const st = appState.student;
+            if (!st.loggedIn) {
+                showToast("Em cần đăng nhập trước khi gửi kết quả!", "warning");
+                return;
+            }
+
+            const webAppUrl = (appState.activeGame.sheetsWebAppUrl || DEFAULT_SHEETS_WEB_APP_URL).trim();
+            if (!webAppUrl) {
+                openGenericModal("⚙️ Chưa Cấu Hình Link Google Apps Script", `
+                    <div class="space-y-3 text-xs sm:text-sm text-slate-300">
+                        <p>Giáo viên chưa nhập đường dẫn <strong>Google Apps Script Web App (/exec)</strong> trong phần cấu hình game.</p>
+                        <input type="url" id="quick-sheets-url-input" placeholder="https://script.google.com/macros/s/.../exec"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-emerald-500/40 text-xs text-emerald-200">
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button onclick="closeModal('generic-modal')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Đóng</button>
+                            <button onclick="saveQuickSheetsUrlAndSend()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Lưu & Gửi Ngay</button>
+                        </div>
+                    </div>
+                `);
+                return;
+            }
+
+            // Compile Column C: LỊCH SỬ CHI TIÊU (Chi tiết hũ chi tiêu của tuần)
+            const pctGoal = st.goalTarget > 0 ? Math.min(100, Math.round((st.jar2Balance / st.goalTarget) * 100)) : 0;
+            const summaryHeader = `[TUẦN ${st.week}/4] Ngân sách tháng: ${formatVND(st.monthlyAllowance)} | 1. Hũ Thiết Yếu: còn ${formatVND(st.jar1Balance)} (đã chi tuần này: ${formatVND(st.weeklyJar1Spent)}) | 2. Hũ Mục Tiêu (${st.goalName}): còn ${formatVND(st.jar2Balance)}/${formatVND(st.goalTarget)} (${pctGoal}%) | 3. Hũ Sẻ Chia: còn ${formatVND(st.jar3Balance)} | Điểm thông thái: ${st.smartScore}`;
+            const txLines = st.transactions.slice().reverse().map((t, i) => `${i + 1}. [${t.time}] ${t.text}`);
+            const lichSuChiTieu = `${summaryHeader}\n--- Chi tiết giao dịch trong tuần ---\n${txLines.length ? txLines.join("\n") : "Chưa có giao dịch chi tiêu"}`;
+
+            // Compile Column D: CẢNH BÁO
+            const canhBao = st.warningsTriggered.length
+                ? st.warningsTriggered.map((w, i) => `${i + 1}. ${w}`).join("\n")
+                : "Không có cảnh báo (Quản lý hũ chi tiêu tuần chuẩn xác)";
+
+            // Compile Column E: THỜI GIAN
+            const thoiGian = new Date().toLocaleString("vi-VN", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            });
+
+            const payload = {
+                hoTen: st.fullName,
+                lop: st.className,
+                tuan: `Tuần ${st.week}/4`,
+                lichSuChiTieu: lichSuChiTieu,
+                canhBao: canhBao,
+                thoiGian: thoiGian
+            };
+
+            const btnTop = document.getElementById("btn-submit-sheets");
+            const btnBottom = document.getElementById("btn-submit-sheets-bottom");
+            const statusBadge = document.getElementById("weekly-submit-status");
+            const originalTopHTML = btnTop ? btnTop.innerHTML : "";
+            const originalBottomHTML = btnBottom ? btnBottom.innerHTML : "";
+
+            if (btnTop) {
+                btnTop.disabled = true;
+                btnTop.innerHTML = `<span>⏳</span><span>Đang gửi...</span>`;
+            }
+            if (btnBottom) {
+                btnBottom.disabled = true;
+                btnBottom.innerHTML = `<span>⏳</span><span>Đang lưu vào Google Sheet...</span>`;
+            }
+
+            try {
+                await fetch(webAppUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                playSoundEffect("celebrate");
+                if (statusBadge) {
+                    statusBadge.className = "text-xs font-bold text-emerald-300";
+                    statusBadge.textContent = `✅ Đã lưu hũ chi tiêu Tuần ${st.week}/4 vào Google Sheet lúc ${thoiGian}`;
+                }
+                showToast(`🎉 Đã gửi kết quả Tuần ${st.week}/4 của ${st.fullName} (${st.className}) lên Google Sheet thành công!`, "success");
+                addTransactionLog(`📤 Đã gửi báo cáo hũ chi tiêu Tuần ${st.week}/4 lên Google Sheet lúc ${thoiGian}`, "smart");
+                renderTransactionLog();
+            } catch (error) {
+                console.error("Google Sheets Submit Error:", error);
+                playSoundEffect("warning");
+                showToast("Không thể gửi dữ liệu! Vui lòng kiểm tra kết nối mạng hoặc URL Web App.", "warning");
+            } finally {
+                if (btnTop) {
+                    btnTop.disabled = false;
+                    btnTop.innerHTML = originalTopHTML;
+                }
+                if (btnBottom) {
+                    btnBottom.disabled = false;
+                    btnBottom.innerHTML = originalBottomHTML;
+                }
+            }
+        }
+
+        function saveQuickSheetsUrlAndSend() {
+            const url = document.getElementById("quick-sheets-url-input").value.trim();
+            if (!url) {
+                showToast("Vui lòng nhập đường dẫn Web App hợp lệ!", "warning");
+                return;
+            }
+            appState.activeGame.sheetsWebAppUrl = url;
+            const cfgInput = document.getElementById("cfg-sheets-url");
+            if (cfgInput) cfgInput.value = url;
+            closeModal("generic-modal");
+            submitResultsToGoogleSheets();
+        }
+
+        // =====================================================================
+        // CONFETTI CELEBRATION ENGINE (For 100% Goal Achievement)
+        // =====================================================================
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function setupConfettiResize() {
+            const canvas = document.getElementById("confetti-canvas");
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            resize();
+            window.addEventListener("resize", resize);
+        }
+
+        function triggerConfettiCelebration() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            const colors = ["#10b981", "#06b6d4", "#f59e0b", "#ec4899", "#8b5cf6", "#fde047"];
+
+            confettiParticles = [];
+            for (let i = 0; i < 160; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 6 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3.5 + 2,
+                    speedX: Math.random() * 2 - 1,
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 6 - 3
+                });
+            }
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+            let frames = 0;
+            function animateConfetti() {
+                frames++;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                confettiParticles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+
+                if (frames < 240) {
+                    confettiAnimId = requestAnimationFrame(animateConfetti);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animateConfetti();
+        }
+
+        // =====================================================================
+        // MODAL, TOAST & FORMATTING HELPERS
+        // =====================================================================
+        function openGenericModal(title, bodyHTML) {
+            document.getElementById("generic-modal-title").textContent = title;
+            document.getElementById("generic-modal-body").innerHTML = bodyHTML;
+            document.getElementById("generic-modal").classList.remove("hidden");
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add("hidden");
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const styles = {
+                info: "bg-slate-900/95 border-cyan-400/50 text-cyan-100",
+                success: "bg-emerald-950/95 border-emerald-400/60 text-emerald-100",
+                warning: "bg-orange-950/95 border-orange-400/70 text-orange-100"
+            };
+            const toast = document.createElement("div");
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold backdrop-blur-md transition-all ${styles[type] || styles.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(8px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function formatVND(amount) {
+            return Number(amount || 0).toLocaleString("vi-VN") + "đ";
+        }
+
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function escapeAttr(str) {
+            return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        }
+
+        // Start Application on Page Load
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
